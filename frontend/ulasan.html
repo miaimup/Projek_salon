@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ulasan | LPK Onny Salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="nav"><a href="index.html" class="">Beranda</a><a href="tentang.html" class="">Tentang Kami</a><a
+            href="booking.html" class="book">Book Now</a><a href="login.html" class="user" aria-label="Akun"></a>
+    </header>
+    <section class="hero">
+        <h1>Selamat Datang di LPK Onny Salon</h1><a class="btn dark" href="booking.html">Jadwalkan Pertemuan</a>
+    </section>
+    <section class="sec">
+        <div class="rating">
+            <div><strong>4.9</strong> <span class="stars" style="font-size:2.4rem">★</span> <b>dari 5</b></div><a
+                href="#tambah" class="btn light" style="border-radius:999px">Tambahkan Ulasan +</a>
+        </div>
+        <div class="review-grid" id="list">
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+            <article class="review"><span class="avatar"></span>
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p>Hasilnya bagus sesuai sama request</p>
+                </div>
+            </article>
+        </div>
+        <form id="tambah" class="form-box" style="margin:2.5rem auto 0">
+            <h2>Tambahkan Ulasan</h2>
+            <div class="field"><label for="u">Ulasan Anda</label><textarea id="u" required
+                    placeholder="Ceritakan pengalaman Anda..."></textarea></div>
+            <div class="field"><label for="r">Bintang</label><input id="r" type="number" min="1" max="5" value="5">
+            </div>
+            <button class="btn">Kirim Ulasan</button>
+        </form>
+    </section>
+    <script>
+        document.getElementById('tambah').onsubmit = e => {
+            e.preventDefault(); const n = +r.value || 5, a = document.createElement('article'); a.className = 'review';
+            a.innerHTML = '<span class="avatar"></span><div><div class="stars"></div><p></p></div>'; a.querySelector('.stars').textContent = '★'.repeat(n); a.querySelector('p').textContent = u.value;
+            list.prepend(a); e.target.reset()
+        }
+    </script>
+    <footer class="foot">
+        <h2>Lokasi &amp; Kontak</h2>
+        <div class="foot-grid">
+            <div>
+                <div class="map" role="img" aria-label="Peta lokasi"></div>
+                <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="WhatsApp">W</a></div>
+            </div>
+            <p>Baloi Indah, Kec. Lubuk Baja,<br>Kota Batam, Kepulauan Riau</p>
+            <p><b>Jam Operasional</b><br>Senin 08.00 - 20.00</p>
+        </div>
+    </footer>
+</body>
+
+</html>
