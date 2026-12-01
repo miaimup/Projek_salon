@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Riwayat Pemesanan | LPK Onny Salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="nav"><a href="index.html" class="active">Beranda</a><a href="tentang.html" class="">Tentang
+            Kami</a><a href="booking.html" class="book">Book Now</a><a href="login.html" class="user"
+            aria-label="Akun"></a></header>
+    <div class="dash">
+        <aside class="profile">
+            <div class="pic"></div>
+            <h2>Suguru G</h2>
+            <p>sugurugeto@gmail.com</p>
+            <p>08676745452323</p><br><button class="out">Keluar</button>
+        </aside>
+        <section>
+            <h1 style="margin-bottom:1rem">Riwayat Pemesanan</h1>
+            <div class="filters"><button class="pill on" data-f="all">Semua</button><button class="pill"
+                    data-f="menunggu">Menunggu</button><button class="pill" data-f="selesai">Selesai</button><button
+                    class="pill" data-f="dibatalkan">Dibatalkan</button><button class="pill"
+                    data-f="diproses">Diproses</button></div>
+            <div class="order" data-s="menunggu">
+                <div>
+                    <h3>Booking</h3><small>Tanggal &amp; jam pertemuan</small>
+                </div><span class="pill">Menunggu</span>
+            </div>
+            <div class="order" data-s="selesai">
+                <div>
+                    <h3>Booking</h3><small>Tanggal &amp; jam pertemuan</small>
+                </div><span class="pill black">Selesai</span>
+            </div>
+            <div class="order" data-s="diproses">
+                <div>
+                    <h3>Booking</h3><small>Tanggal &amp; jam pertemuan</small>
+                </div><span class="pill">Diproses</span>
+            </div>
+            <div class="order" data-s="selesai">
+                <div>
+                    <h3>Booking</h3><small>Tanggal &amp; jam pertemuan</small>
+                </div><span class="pill black">Selesai</span>
+            </div>
+        </section>
+    </div>
+    <script>
+        const q = document.getElementById('q'), fs = document.querySelectorAll('.filters .pill'), os = document.querySelectorAll('.order'); let cur = 'all';
+        function run() {const t = (q ? q.value : '').toLowerCase(); os.forEach(o => {const ok = (cur == 'all' || o.dataset.s == cur) && o.textContent.toLowerCase().includes(t); o.classList.toggle('hidden', !ok)})}
+        fs.forEach(b => b.onclick = () => {fs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cur = b.dataset.f; run()});
+        if (q) q.oninput = run;
+        document.querySelectorAll('.out').forEach(b => b.onclick = () => location.href = 'login.html');
+    </script>
+</body>
+
+</html>
