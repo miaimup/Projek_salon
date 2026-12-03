@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book Now | LPK Onny Salon</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
         rel="stylesheet">
@@ -12,50 +14,352 @@
 </head>
 
 <body>
-    <header class="nav"><a href="index.html" class="">Beranda</a><a href="tentang.html" class="">Tentang Kami</a><a
-            href="booking.html" class="book">Book Now</a><a href="login.html" class="user" aria-label="Akun"></a>
+
+    <header class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="booking.html" class="book">Book Now</a>
+        <a href="login.html" class="user" aria-label="Akun"></a>
     </header>
+
     <main class="book-wrap">
-        <h1 style="margin-bottom:1.5rem">Jadwalkan Pesanan Anda</h1>
-        <form id="f">
-            <div class="field"><label for="nm">Nama Pemesan</label><input id="nm" required
-                    placeholder="Ketik Nama Disini..."></div>
-            <div class="field"><label for="wa">No. WhatsApp</label><input id="wa" type="tel" required
-                    placeholder="Berikan Nomor Anda Yang Aktif..."></div>
-            <div class="field"><label>Layanan</label>
-                <div class="checks">
-                    <label><input type="checkbox" name="s" value="Sewa Baju">Sewa Baju</label><label><input
-                            type="checkbox" name="s" value="Hair Do">Hair Do</label>
-                    <label><input type="checkbox" name="s" value="Make Up">Make Up</label><label><input type="checkbox"
-                            name="s" value="Kursus" id="kursus">Kursus</label>
-                </div>
-                <p class="hint">Pilih layanan yang Anda inginkan (bisa lebih dari satu, kecuali Kursus).</p>
+
+        <h1 style="margin-bottom:1.5rem">
+            Jadwalkan Pesanan Anda
+        </h1>
+
+        <form id="bookingForm">
+
+            <div class="field">
+                <label for="nm">Nama Pemesan</label>
+                <input id="nm" type="text" required
+                    placeholder="Ketik Nama Disini...">
             </div>
-            <div class="field"><label for="dt">Detail</label><textarea id="dt"
+
+            <div class="field">
+                <label for="wa">No. WhatsApp</label>
+                <input id="wa" type="tel" required
+                    placeholder="Berikan Nomor Anda Yang Aktif...">
+            </div>
+
+            <div class="field">
+                <label>Layanan</label>
+
+                <div class="checks">
+                    <label>
+                        <input type="checkbox" name="s" value="Sewa Baju">
+                        Sewa Baju
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="s" value="Hair Do">
+                        Hair Do
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="s" value="Make Up">
+                        Make Up
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="s" value="Kursus" id="kursus">
+                        Kursus
+                    </label>
+                </div>
+
+                <p class="hint">
+                    Pilih layanan yang Anda inginkan
+                    (bisa lebih dari satu, kecuali Kursus).
+                </p>
+            </div>
+
+            <div class="field">
+                <label for="dt">Detail</label>
+                <textarea id="dt"
                     placeholder="Berikan detail terkait baju yang disewa, make up dan hair do seperti apa, dan kursus."></textarea>
             </div>
-            <div class="field"><label for="tg">Tanggal &amp; Waktu</label><input id="tg" type="datetime-local" required>
-            </div>
-            <p class="notice" id="note">Pesanan tidak bisa diubah jika sudah dikonfirmasi.</p><br>
-            <div class="status-row" id="acts"><button type="reset" class="btn light">Reset</button><button
-                    class="btn">Konfirmasi</button></div>
-        </form>
-        <div class="status-row hidden" id="done"><span class="pill">Menunggu</span><button class="btn light"
-                id="cancel">Batalkan Pesanan</button></div>
-        <div class="wa hidden" id="wabox">
-            <p>Klik link di bawah ini untuk melanjutkan ke WhatsApp</p><a href="https://bit.ly/3VjTGcq" target="_blank"
-                rel="noopener">Link WhatsApp Pemilik</a>
-        </div>
-    </main>
-    <script>
-        const cb = [...document.querySelectorAll('[name=s]')], k = document.getElementById('kursus'), f = document.getElementById('f');
-        cb.forEach(c => c.onchange = () => {if (k.checked && c === k) cb.forEach(x => x !== k && (x.checked = false)); else if (c.checked && c !== k) k.checked = false});
-        f.onsubmit = e => {
-            e.preventDefault(); if (!cb.some(c => c.checked)) {alert('Pilih minimal satu layanan.'); return }
-            [...f.elements].forEach(x => x.disabled = true); acts.classList.add('hidden'); done.classList.remove('hidden'); wabox.classList.remove('hidden')
-        };
-        cancel.onclick = () => {[...f.elements].forEach(x => x.disabled = false); acts.classList.remove('hidden'); done.classList.add('hidden'); wabox.classList.add('hidden')};
-    </script>
-</body>
 
+            <div class="field">
+                <label for="tg">Tanggal &amp; Waktu</label>
+                <input id="tg" type="datetime-local" required>
+            </div>
+
+            <p class="notice" id="note">
+                Pesanan tidak bisa diubah jika sudah dikonfirmasi.
+            </p>
+
+            <br>
+
+            <div class="status-row" id="acts">
+                <button type="reset" class="btn light">Reset</button>
+                <button type="submit" class="btn">Konfirmasi</button>
+            </div>
+
+        </form>
+
+        <div class="status-row hidden" id="done">
+            <span class="pill">Menunggu</span>
+            <button class="btn light" id="cancel" type="button">
+                Batalkan Pesanan
+            </button>
+        </div>
+
+        <div class="wa hidden" id="wabox">
+            <p>Klik link di bawah ini untuk melanjutkan ke WhatsApp</p>
+
+            <a href="https://bit.ly/3VjTGcq" target="_blank" rel="noopener">
+                Link WhatsApp Pemilik
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:4000/graphql';
+
+        // NAVIGASI AKUN
+        const accountLink = document.querySelector('.user');
+
+function updateAccountLink() {
+    const token = localStorage.getItem('salonToken');
+
+    if (accountLink) {
+        accountLink.href = token ? 'riwayat.html' : 'login.html';
+    }
+}
+
+updateAccountLink();
+
+        // ELEMEN FORM
+        const checkboxes = [
+            ...document.querySelectorAll('[name="s"]')
+        ];
+
+        const kursus = document.getElementById('kursus');
+        const bookingForm = document.getElementById('bookingForm');
+        const acts = document.getElementById('acts');
+        const done = document.getElementById('done');
+        const waBox = document.getElementById('wabox');
+        const cancelButton = document.getElementById('cancel');
+
+        let currentBookingId = null;
+
+        // GRAPHQL REQUEST
+        async function graphqlRequest(query, variables = {}) {
+            const token = localStorage.getItem('salonToken');
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? {
+                        'Authorization': `Bearer ${token}`
+                    } : {})
+                },
+                body: JSON.stringify({ query, variables })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.errors) {
+                throw new Error(
+                    result.errors?.[0]?.message ||
+                    'Terjadi kesalahan pada server.'
+                );
+            }
+
+            return result.data;
+        }
+
+        // ATUR PILIHAN LAYANAN
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+
+                if (checkbox === kursus && kursus.checked) {
+                    checkboxes.forEach(item => {
+                        if (item !== kursus) {
+                            item.checked = false;
+                        }
+                    });
+
+                } else if (checkbox !== kursus && checkbox.checked) {
+                    kursus.checked = false;
+                }
+            });
+        });
+
+        // NORMALISASI NAMA LAYANAN
+        function normalizeName(name) {
+            return name
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        // AMBIL ID LAYANAN DARI DATABASE
+        async function getServiceIds(selectedNames) {
+            const data = await graphqlRequest(`
+                query {
+                    services {
+                        id_service
+                        nama_service
+                        is_active
+                    }
+                }
+            `);
+
+            const services = data.services.filter(
+                service => service.is_active
+            );
+
+            const serviceIds = [];
+
+            for (const selectedName of selectedNames) {
+                const service = services.find(item =>
+                    normalizeName(item.nama_service) ===
+                    normalizeName(selectedName)
+                );
+
+                if (!service) {
+                    throw new Error(
+                        `Layanan "${selectedName}" tidak ditemukan atau tidak aktif di database.`
+                    );
+                }
+
+                serviceIds.push(service.id_service);
+            }
+
+            return serviceIds;
+        }
+
+        // SIMPAN BOOKING KE DATABASE
+        bookingForm.addEventListener('submit', async event => {
+            event.preventDefault();
+
+            const token = localStorage.getItem('salonToken');
+
+            if (!token) {
+                alert('Silakan login terlebih dahulu.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const selectedServices = checkboxes
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+
+            if (selectedServices.length === 0) {
+                alert('Pilih minimal satu layanan.');
+                return;
+            }
+
+            const nama_pemesan =
+                document.getElementById('nm').value.trim();
+
+            const no_wa =
+                document.getElementById('wa').value.trim();
+
+            const detail =
+                document.getElementById('dt').value.trim();
+
+            const tanggal_booking =
+                document.getElementById('tg').value;
+
+            if (!nama_pemesan || !no_wa || !tanggal_booking) {
+                alert('Lengkapi semua data booking.');
+                return;
+            }
+
+            const submitButton = bookingForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Menyimpan...';
+
+            try {
+                const serviceIds = await getServiceIds(selectedServices);
+
+                const data = await graphqlRequest(`
+                    mutation CreateBooking(
+                        $nama_pemesan: String!
+                        $no_wa: String!
+                        $detail: String
+                        $tanggal_booking: String!
+                        $serviceIds: [ID!]!
+                    ) {
+                        createBooking(
+                            nama_pemesan: $nama_pemesan
+                            no_wa: $no_wa
+                            detail: $detail
+                            tanggal_booking: $tanggal_booking
+                            serviceIds: $serviceIds
+                        ) {
+                            id_booking
+                            nama_pemesan
+                            status
+                            tanggal_booking
+                        }
+                    }
+                `, {
+                    nama_pemesan,
+                    no_wa,
+                    detail,
+                    tanggal_booking,
+                    serviceIds
+                });
+
+                currentBookingId = data.createBooking.id_booking;
+
+                bookingForm.querySelectorAll('input, textarea, button')
+                    .forEach(element => {
+                        element.disabled = true;
+                    });
+
+                acts.classList.add('hidden');
+                done.classList.remove('hidden');
+                waBox.classList.remove('hidden');
+
+                alert('Booking berhasil disimpan!');
+
+            } catch (error) {
+                alert('Booking gagal: ' + error.message);
+
+                submitButton.disabled = false;
+                submitButton.textContent = 'Konfirmasi';
+            }
+        });
+
+        // BATALKAN BOOKING
+        cancelButton.addEventListener('click', async () => {
+            if (!currentBookingId) {
+                alert('ID booking tidak ditemukan.');
+                return;
+            }
+
+            if (!confirm('Apakah kamu yakin ingin membatalkan pesanan?')) {
+                return;
+            }
+
+            cancelButton.disabled = true;
+
+            try {
+                await graphqlRequest(`
+                    mutation CancelBooking($id: ID!) {
+                        cancelBooking(id: $id)
+                    }
+                `, {
+                    id: currentBookingId
+                });
+
+                alert('Pesanan berhasil dibatalkan.');
+                window.location.reload();
+
+            } catch (error) {
+                alert('Gagal membatalkan pesanan: ' + error.message);
+                cancelButton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
 </html>

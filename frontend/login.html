@@ -1,57 +1,329 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Masuk | LPK Onny Salon</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
         rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="split">
-        <div class="photo"></div>
-        <main>
-            <h1>Selamat Datang di LPK Onny Salon</h1>
-            <div class="form-box">
-                <div class="tabs"><button class="on" data-t="in">Masuk</button><button data-t="up">Daftar</button></div>
-                <form id="in" action="riwayat.html">
-                    <div class="field"><label for="e1">Email</label><input id="e1" type="email" required
-                            placeholder="Masukan Email Anda....."></div>
-                    <div class="field"><label for="p1">Kata Sandi</label><input id="p1" type="password" required
-                            placeholder="Masukan Kata Sandi Anda....."></div>
-                    <div class="center"><button class="btn">Masuk</button>
-                        <p style="margin-top:.8rem"><a href="#" style="color:inherit">Lupa Kata Sandi?</a></p>
-                    </div>
-                </form>
-                <form id="up" class="hidden" action="riwayat.html">
-                    <div class="field"><label for="n">Nama Akun</label><input id="n" required
-                            placeholder="Masukan Nama Akun Anda....."></div>
-                    <div class="field"><label for="e2">Email</label><input id="e2" type="email" required
-                            placeholder="Masukan Email Anda....."></div>
-                    <div class="field"><label for="p2">Kata Sandi</label><input id="p2" type="password" required
-                            placeholder="Masukan Kata Sandi Anda....."></div>
-                    <div class="field"><label for="p3">Konfirmasi Kata Sandi</label><input id="p3" type="password"
-                            required placeholder="Konfirmasi Kata Sandi Anda....."></div>
-                    <div class="center"><button class="btn">Daftar</button>
-                        <p style="margin-top:.8rem">Sudah punya akun? <a href="#" data-t="in">Masuk</a></p>
-                    </div>
-                </form>
-            </div>
-        </main>
-    </div>
-    <script>
-        const tabs = document.querySelectorAll('[data-t]');
-        function show(t) {
-            document.getElementById('in').classList.toggle('hidden', t != 'in'); document.getElementById('up').classList.toggle('hidden', t != 'up');
-            document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t == t))
-        }
-        tabs.forEach(b => b.onclick = e => {e.preventDefault(); show(b.dataset.t)});
-        document.getElementById('up').onsubmit = e => {if (p2.value !== p3.value) {e.preventDefault(); alert('Konfirmasi kata sandi tidak cocok.')} };
-    </script>
-</body>
 
+    <div class="split">
+
+        <div class="photo"></div>
+
+        <main>
+
+            <h1>Selamat Datang di LPK Onny Salon</h1>
+
+            <div class="form-box">
+
+                <!-- TAB MASUK DAN DAFTAR -->
+                <div class="tabs">
+                    <button type="button" class="on" data-t="in">
+                        Masuk
+                    </button>
+
+                    <button type="button" data-t="up">
+                        Daftar
+                    </button>
+                </div>
+
+                <!-- FORM LOGIN -->
+                <form id="in">
+
+                    <div class="field">
+                        <label for="e1">Email</label>
+                        <input
+                            id="e1"
+                            type="email"
+                            required
+                            placeholder="Masukan Email Anda.....">
+                    </div>
+
+                    <div class="field">
+                        <label for="p1">Kata Sandi</label>
+                        <input
+                            id="p1"
+                            type="password"
+                            required
+                            placeholder="Masukan Kata Sandi Anda.....">
+                    </div>
+
+                    <div class="center">
+
+                        <button type="submit" class="btn" id="loginButton">
+                            Masuk
+                        </button>
+
+                        <p id="loginMessage" style="margin-top:.8rem"></p>
+
+                        <p style="margin-top:.8rem">
+                            <a href="#" style="color:inherit">
+                                Lupa Kata Sandi?
+                            </a>
+                        </p>
+
+                    </div>
+
+                </form>
+
+                <!-- FORM REGISTER -->
+                <form id="up" class="hidden">
+
+                    <div class="field">
+                        <label for="n">Nama Akun</label>
+                        <input
+                            id="n"
+                            type="text"
+                            required
+                            placeholder="Masukan Nama Akun Anda.....">
+                    </div>
+
+                    <div class="field">
+                        <label for="e2">Email</label>
+                        <input
+                            id="e2"
+                            type="email"
+                            required
+                            placeholder="Masukan Email Anda.....">
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Nomor WhatsApp</label>
+                        <input
+                            id="phone"
+                            type="tel"
+                            required
+                            placeholder="Contoh: 081234567890">
+                    </div>
+
+                    <div class="field">
+                        <label for="p2">Kata Sandi</label>
+                        <input
+                            id="p2"
+                            type="password"
+                            required
+                            placeholder="Masukan Kata Sandi Anda.....">
+                    </div>
+
+                    <div class="field">
+                        <label for="p3">Konfirmasi Kata Sandi</label>
+                        <input
+                            id="p3"
+                            type="password"
+                            required
+                            placeholder="Konfirmasi Kata Sandi Anda.....">
+                    </div>
+
+                    <div class="center">
+
+                        <button type="submit" class="btn" id="registerButton">
+                            Daftar
+                        </button>
+
+                        <p id="registerMessage" style="margin-top:.8rem"></p>
+
+                        <p style="margin-top:.8rem">
+                            Sudah punya akun?
+                            <a href="#" data-t="in">Masuk</a>
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:4000/graphql';
+
+        // GANTI TAB MASUK / DAFTAR
+        const tabs = document.querySelectorAll('[data-t]');
+
+        function show(type) {
+            document.getElementById('in').classList.toggle('hidden', type !== 'in');
+            document.getElementById('up').classList.toggle('hidden', type !== 'up');
+
+            document.querySelectorAll('.tabs button').forEach(button => {
+                button.classList.toggle('on', button.dataset.t === type);
+            });
+        }
+
+        tabs.forEach(button => {
+            button.addEventListener('click', event => {
+                event.preventDefault();
+                show(button.dataset.t);
+            });
+        });
+
+        // FUNGSI REQUEST GRAPHQL
+        async function graphqlRequest(query, variables) {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    query,
+                    variables
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.errors) {
+                throw new Error(
+                    result.errors?.[0]?.message || 'Terjadi kesalahan pada server.'
+                );
+            }
+
+            return result.data;
+        }
+
+        // LOGIN
+        document.getElementById('in').addEventListener('submit', async event => {
+            event.preventDefault();
+
+            const email = document.getElementById('e1').value.trim();
+            const password = document.getElementById('p1').value;
+            const loginButton = document.getElementById('loginButton');
+            const loginMessage = document.getElementById('loginMessage');
+
+            loginButton.disabled = true;
+            loginMessage.textContent = 'Sedang memproses login...';
+
+            try {
+                const data = await graphqlRequest(`
+                    mutation Login($email: String!, $password: String!) {
+                        login(email: $email, password: $password) {
+                            token
+                            user {
+                                id_user
+                                nama
+                                email
+                                no_wa
+                                role
+                            }
+                        }
+                    }
+                `, { email, password });
+
+                const authData = data.login;
+                const user = authData.user;
+
+                // SIMPAN TOKEN DAN DATA USER
+                localStorage.setItem('salonToken', authData.token);
+                localStorage.setItem('salonUser', JSON.stringify(authData.user));
+
+                alert('Login berhasil! Selamat datang, ' + user.nama);
+
+                // REDIRECT BERDASARKAN ROLE
+                if (user.role === 'admin') {
+
+                    window.location.href = 'admin.html';
+
+                } else {
+
+                    window.location.href = 'riwayat.html';
+
+                }
+
+            } catch (error) {
+
+                loginMessage.textContent = 'Login gagal: ' + error.message;
+                loginMessage.style.color = 'red';
+
+            } finally {
+
+                loginButton.disabled = false;
+
+            }
+        });
+
+        // REGISTER
+        document.getElementById('up').addEventListener('submit', async event => {
+            event.preventDefault();
+
+            const nama = document.getElementById('n').value.trim();
+            const email = document.getElementById('e2').value.trim();
+            const no_wa = document.getElementById('phone').value.trim();
+            const password = document.getElementById('p2').value;
+            const confirmPassword = document.getElementById('p3').value;
+
+            const registerButton = document.getElementById('registerButton');
+            const registerMessage = document.getElementById('registerMessage');
+
+            if (password !== confirmPassword) {
+                alert('Konfirmasi kata sandi tidak cocok.');
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerMessage.textContent = 'Sedang memproses pendaftaran...';
+
+            try {
+                const data = await graphqlRequest(`
+                    mutation Register(
+                        $nama: String!,
+                        $email: String!,
+                        $no_wa: String,
+                        $password: String!
+                    ) {
+                        register(
+                            nama: $nama,
+                            email: $email,
+                            no_wa: $no_wa,
+                            password: $password
+                        ) {
+                            token
+                            user {
+                                id_user
+                                nama
+                                email
+                                no_wa
+                                role
+                            }
+                        }
+                    }
+                `, { nama, email, no_wa, password });
+
+                const authData = data.register;
+
+                localStorage.setItem('token', authData.token);
+                localStorage.setItem('user', JSON.stringify(authData.user));
+
+                alert('Pendaftaran berhasil!');
+
+                // SEMUA AKUN BARU TETAP CUSTOMER
+                window.location.href = 'riwayat.html';
+
+            } catch (error) {
+
+                registerMessage.textContent = 'Pendaftaran gagal: ' + error.message;
+                registerMessage.style.color = 'red';
+
+            } finally {
+
+                registerButton.disabled = false;
+
+            }
+        });
+    </script>
+
+</body>
 </html>
+```

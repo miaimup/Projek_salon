@@ -1,32 +1,127 @@
-const user = require('./user/schema');
-const userR = require('./user/resolvers');
-const login = require('./login/schema');
-const loginR = require('./login/resolvers');
-const category = require('./category/schema');
-const categoryR = require('./category/resolvers');
-const service = require('./service/schema');
-const serviceR = require('./service/resolvers');
-const outfit = require('./outfit/schema');
-const outfitR = require('./outfit/resolvers');
-const outfitSize = require('./outfit_size/schema');
-const outfitSizeR = require('./outfit_size/resolvers');
-const booking = require('./booking/schema');
-const bookingR = require('./booking/resolvers');
 
-const base = `#graphql
-  type Query { _empty: String }
-  type Mutation { _empty: String }
+const { mergeResolvers } = require('@graphql-tools/merge');
+
+// ============================
+// SCHEMA
+// ============================
+
+const usersSchema = require('./users/schema');
+const servicesSchema = require('./services/schema');
+const bookingsSchema = require('./bookings/schema');
+const bookingServicesSchema = require('./booking_services/schema');
+const bookingHistorySchema = require('./booking_history/schema');
+const rentalsSchema = require('./rentals/schema');
+const rentalFineSettingsSchema = require('./rental_fine_settings/schema');
+const reviewsSchema = require('./reviews/schema');
+const siteSettingsSchema = require('./site_settings/schema');
+const passwordResetsSchema = require('./password_resets/schema');
+
+// ============================
+// RESOLVER
+// ============================
+
+const usersResolver = require('./users/resolver');
+const servicesResolver = require('./services/resolver');
+const bookingsResolver = require('./bookings/resolver');
+const bookingServicesResolver = require('./booking_services/resolver');
+const bookingHistoryResolver = require('./booking_history/resolver');
+const rentalsResolver = require('./rentals/resolver');
+const rentalFineSettingsResolver = require('./rental_fine_settings/resolver');
+const reviewsResolver = require('./reviews/resolver');
+const siteSettingsResolver = require('./site_settings/resolver');
+const passwordResetsResolver = require('./password_resets/resolver');
+
+// ============================
+// TYPE DEFINITIONS
+// ============================
+
+const typeDefs = `
+  type Query {
+    _empty: String
+  }
+
+  type Mutation {
+    _empty: String
+  }
+
+  ${usersSchema}
+  ${servicesSchema}
+  ${bookingsSchema}
+  ${bookingServicesSchema}
+  ${bookingHistorySchema}
+  ${rentalsSchema}
+  ${rentalFineSettingsSchema}
+  ${reviewsSchema}
+  ${siteSettingsSchema}
+  ${passwordResetsSchema}
 `;
 
-const typeDefs = [base, user, login, category, service, outfit, outfitSize, booking];
+// ============================
+// MERGE ALL RESOLVERS
+// ============================
 
-// merge sederhana: gabungkan Query & Mutation, tipe lain apa adanya
-function mergeResolvers(...list) {
-  const out = {};
-  for (const r of list) for (const key of Object.keys(r)) out[key] = { ...(out[key] || {}), ...r[key] };
-  return out;
-}
+const resolvers = mergeResolvers([
+  usersResolver,
+  servicesResolver,
+  bookingsResolver,
+  bookingServicesResolver,
+  bookingHistoryResolver,
+  rentalsResolver,
+  rentalFineSettingsResolver,
+  reviewsResolver,
+  siteSettingsResolver,
+  passwordResetsResolver,
 
-const resolvers = mergeResolvers(userR, loginR, categoryR, serviceR, outfitR, outfitSizeR, bookingR);
+  // RELATION RESOLVERS
+  {
+    Booking: {
+      user: (parent) =>
+        parent.user || parent.getUser(),
 
-module.exports = { typeDefs, resolvers };
+      bookingServices: (parent) =>
+        parent.bookingServices || parent.getBookingServices({
+          include: [{ association: 'service' }]
+        }),
+
+      history: (parent) =>
+        parent.history || parent.getHistory(),
+
+      rental: (parent) =>
+        parent.rental || parent.getRental()
+    },
+
+    BookingService: {
+      booking: (parent) =>
+        parent.booking || parent.getBooking(),
+
+      service: (parent) =>
+        parent.service || parent.getService()
+    },
+
+    BookingHistory: {
+      booking: (parent) =>
+        parent.booking || parent.getBooking(),
+
+      changedBy: (parent) =>
+        parent.changedBy || parent.getChangedBy()
+    },
+
+    Rental: {
+      booking: (parent) =>
+        parent.booking || parent.getBooking()
+    },
+
+    Review: {
+      user: (parent) =>
+        parent.user || parent.getUser(),
+
+      booking: (parent) =>
+        parent.booking || parent.getBooking()
+    }
+  }
+]);
+
+module.exports = {
+  typeDefs,
+  resolvers
+};

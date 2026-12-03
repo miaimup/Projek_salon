@@ -167,10 +167,10 @@ h2 {
 
 /* Hero */
 .hero {
-    min-height: 635px;
+    min-height: 700px;
     margin-top: -74px;                
     padding: calc(74px + 3rem) 2rem 3rem;  
-    background: url(banner_salon.jpg) right top/cover, var(--tan);
+    background: url(picture/banner_salon.jpg) right top/cover, var(--tan);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -372,7 +372,7 @@ h2 {
 }
 
 .split .photo {
-    background: url(gambar_login.jpg) center/cover, linear-gradient(160deg, #a89b8c, #7a5a42)
+    background: url(picture/gambar_login.jpg) center/cover, linear-gradient(160deg, #a89b8c, #7a5a42)
 }
 
 .split main {
@@ -643,5 +643,204 @@ h2 {
 @media(prefers-reduced-motion:reduce) {
     * {
         transition: none !important
+    }
+}
+
+
+/* Layanan dari database */
+#services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.service-card {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.05);
+}
+
+.service-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.65)
+    );
+    color: white;
+}
+
+.service-overlay h3 {
+    margin: 0;
+    font-size: 28px;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    #services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #services {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Kartu layanan bisa diklik */
+.service-card {
+    cursor: pointer;
+}
+
+/* Background gelap popup */
+.service-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.service-modal.active {
+    display: flex;
+}
+
+/* Kotak popup */
+.service-modal-content {
+    position: relative;
+    background: #eeeeee;
+    width: 100%;
+    max-width: 850px;
+    min-height: 420px;
+    padding: 25px 40px 35px;
+    border-radius: 18px;
+    color: #111;
+    animation: popupFade 0.25s ease;
+}
+
+/* Judul layanan */
+.service-modal-content h2 {
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 15px;
+}
+
+/* Foto dan deskripsi */
+.modal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.modal-body img {
+    width: 225px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.modal-description {
+    flex: 1;
+}
+
+.modal-description h3 {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.modal-description p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 45px;
+}
+
+/* Tombol pesan */
+#modalBookButton {
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#modalBookButton:hover {
+    background: #444;
+}
+
+/* Tombol tutup */
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* Animasi */
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .service-modal-content {
+        padding: 35px 20px 25px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .modal-body img {
+        width: 100%;
+        height: 230px;
+    }
+
+    .modal-description {
+        width: 100%;
+    }
+
+    .modal-description p {
+        margin-bottom: 20px;
     }
 }

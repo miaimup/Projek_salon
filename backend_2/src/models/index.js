@@ -1,38 +1,143 @@
 const sequelize = require('../config/database');
-const User = require('./user/userModel');
-const Login = require('./login/loginModel');
-const Category = require('./category/categoryModel');
-const Service = require('./service/serviceModel');
-const Outfit = require('./outfit/outfitModel');
-const OutfitSize = require('./outfit_size/outfitSizeModel');
-const Booking = require('./booking/bookingModel');
 
-// users 1-1 logins (hapus user => login ikut terhapus)
-User.hasOne(Login, { foreignKey: 'id_user', as: 'login', onDelete: 'CASCADE', onUpdate: 'CASCADE' });
-Login.belongsTo(User, { foreignKey: 'id_user', as: 'user' });
+// Import semua model
+const User = require('./users/usersModel');
+const Service = require('./services/servicesModel');
+const Booking = require('./bookings/bookingsModel');
+const BookingService = require('./booking_services/bookingServicesModel');
+const BookingHistory = require('./booking_History/bookingHistoryModel');
+const Rental = require('./rentals/rentalsModel');
+const RentalFineSetting = require('./rental_fine_settings/rentalFineSettingsModel');
+const Review = require('./reviews/reviewsModel');
+const SiteSetting = require('./site_Settings/siteSettingsModel');
+const PasswordReset = require('./password_Resets/passwordResetsModel');
 
-// categories 1-N services / outfits / bookings (RESTRICT)
-Category.hasMany(Service, { foreignKey: 'id_category', as: 'services', onDelete: 'RESTRICT' });
-Service.belongsTo(Category, { foreignKey: 'id_category', as: 'category' });
-Category.hasMany(Outfit, { foreignKey: 'id_category', as: 'outfits', onDelete: 'RESTRICT' });
-Outfit.belongsTo(Category, { foreignKey: 'id_category', as: 'category' });
-Category.hasMany(Booking, { foreignKey: 'id_category', as: 'bookings', onDelete: 'RESTRICT' });
-Booking.belongsTo(Category, { foreignKey: 'id_category', as: 'category' });
+// USER - BOOKINGS
+User.hasMany(Booking, {
+  foreignKey: 'id_user',
+  as: 'bookings'
+});
 
-// outfits 1-N outfit_sizes (CASCADE)
-Outfit.hasMany(OutfitSize, { foreignKey: 'id_outfit', as: 'sizes', onDelete: 'CASCADE' });
-OutfitSize.belongsTo(Outfit, { foreignKey: 'id_outfit', as: 'outfit' });
+Booking.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
 
-// users 1-N bookings (CASCADE)
-User.hasMany(Booking, { foreignKey: 'id_user', as: 'bookings', onDelete: 'CASCADE' });
-Booking.belongsTo(User, { foreignKey: 'id_user', as: 'user' });
+// BOOKING - BOOKING SERVICES
+Booking.hasMany(BookingService, {
+  foreignKey: 'id_booking',
+  as: 'bookingServices',
+  onDelete: 'CASCADE'
+});
 
-// service / outfit / size 1-N bookings (SET NULL)
-Service.hasMany(Booking, { foreignKey: 'id_service', as: 'bookings', onDelete: 'SET NULL' });
-Booking.belongsTo(Service, { foreignKey: 'id_service', as: 'service' });
-Outfit.hasMany(Booking, { foreignKey: 'id_outfit', as: 'bookings', onDelete: 'SET NULL' });
-Booking.belongsTo(Outfit, { foreignKey: 'id_outfit', as: 'outfit' });
-OutfitSize.hasMany(Booking, { foreignKey: 'id_size', as: 'bookings', onDelete: 'SET NULL' });
-Booking.belongsTo(OutfitSize, { foreignKey: 'id_size', as: 'size' });
+BookingService.belongsTo(Booking, {
+  foreignKey: 'id_booking',
+  as: 'booking'
+});
 
-module.exports = { sequelize, User, Login, Category, Service, Outfit, OutfitSize, Booking };
+// SERVICE - BOOKING SERVICES
+Service.hasMany(BookingService, {
+  foreignKey: 'id_service',
+  as: 'bookingServices'
+});
+
+BookingService.belongsTo(Service, {
+  foreignKey: 'id_service',
+  as: 'service'
+});
+
+// BOOKING - BOOKING HISTORY
+Booking.hasMany(BookingHistory, {
+  foreignKey: 'id_booking',
+  as: 'history',
+  onDelete: 'CASCADE'
+});
+
+BookingHistory.belongsTo(Booking, {
+  foreignKey: 'id_booking',
+  as: 'booking'
+});
+
+// USER - BOOKING HISTORY (ADMIN YANG MENGUBAH STATUS)
+User.hasMany(BookingHistory, {
+  foreignKey: 'changed_by',
+  as: 'changedBookingHistory'
+});
+
+BookingHistory.belongsTo(User, {
+  foreignKey: 'changed_by',
+  as: 'changedBy'
+});
+
+// BOOKING - RENTAL
+Booking.hasOne(Rental, {
+  foreignKey: 'id_booking',
+  as: 'rental',
+  onDelete: 'CASCADE'
+});
+
+Rental.belongsTo(Booking, {
+  foreignKey: 'id_booking',
+  as: 'booking'
+});
+
+// USER - RENTAL ADMIN
+User.hasMany(Rental, {
+  foreignKey: 'id_admin',
+  as: 'adminRentals'
+});
+
+Rental.belongsTo(User, {
+  foreignKey: 'id_admin',
+  as: 'admin'
+});
+
+// USER - REVIEWS
+User.hasMany(Review, {
+  foreignKey: 'id_user',
+  as: 'reviews',
+  onDelete: 'CASCADE'
+});
+
+Review.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
+
+// BOOKING - REVIEW
+Booking.hasOne(Review, {
+  foreignKey: 'id_booking',
+  as: 'review',
+  onDelete: 'SET NULL'
+});
+
+Review.belongsTo(Booking, {
+  foreignKey: 'id_booking',
+  as: 'booking'
+});
+
+// USER - PASSWORD RESETS
+User.hasMany(PasswordReset, {
+  foreignKey: 'id_user',
+  as: 'passwordResets',
+  onDelete: 'CASCADE'
+});
+
+PasswordReset.belongsTo(User, {
+  foreignKey: 'id_user',
+  as: 'user'
+});
+
+module.exports = {
+  sequelize,
+  User,
+  Service,
+  Booking,
+  BookingService,
+  BookingHistory,
+  Rental,
+  RentalFineSetting,
+  Review,
+  SiteSetting,
+  PasswordReset
+};

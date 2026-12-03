@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Admin | LPK Onny Salon</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
         rel="stylesheet">
@@ -12,65 +13,616 @@
 </head>
 
 <body>
-    <header class="nav"><a href="index.html" class="active">Beranda</a><a href="tentang.html" class="">Tentang
-            Kami</a><a href="booking.html" class="book">Book Now</a><a href="login.html" class="user"
-            aria-label="Akun"></a></header>
+
+    <!-- NAVBAR -->
+    <header class="nav">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="booking.html" class="book">Book Now</a>
+        <a href="admin.html" class="user" aria-label="Akun Admin"></a>
+    </header>
+
+    <!-- DASHBOARD ADMIN -->
     <div class="dash">
+
         <aside class="profile">
             <div class="pic"></div>
-            <h2>Saldia Gusmiaty</h2><span class="tag">Admin</span>
-            <div class="stats">
-                <div><b>6</b>Menunggu</div>
-                <div><b>2</b>Diproses</div>
-                <div><b>5</b>Selesai</div>
-            </div><button class="out">Keluar</button>
-        </aside>
-        <section>
-            <h1>Kelola Pemesanan</h1><input class="search" id="q" placeholder="Cari nama pelanggan atau layanan..."
-                aria-label="Cari">
-            <div class="filters"><button class="pill on" data-f="all">Semua</button><button class="pill"
-                    data-f="menunggu">Menunggu</button><button class="pill" data-f="diproses">Diproses</button><button
-                    class="pill" data-f="dibatalkan">Dibatalkan</button><button class="pill"
-                    data-f="selesai">Selesai</button></div>
-            <div class="order" data-s="menunggu">
-                <div>
-                    <h3>Make Up</h3><small>Nama Pelanggan · No.WhatsApp</small><small>Tanggal &amp; jam
-                        pertemuan</small>
-                </div>
-                <div class="acts"><span class="pill">Menunggu</span><button class="pill on">Terima</button><button
-                        class="btn light">Tolak</button></div>
-            </div>
-            <div class="order" data-s="diproses">
-                <div>
-                    <h3>Hairdo</h3><small>Nama Pelanggan · No.WhatsApp</small><small>Tanggal &amp; jam pertemuan</small>
-                </div>
-                <div class="acts"><span class="pill">Diproses</span><button class="pill on">Selesaikan</button><button
-                        class="btn light">Batalkan</button></div>
-            </div>
-            <div class="order" data-s="selesai">
-                <div>
-                    <h3>Sewa Baju</h3><small>Nama Pelanggan · No.WhatsApp</small><small>Tanggal &amp; jam
-                        pertemuan</small>
-                </div>
-                <div class="acts"><span class="pill black">Selesai</span><button class="btn light">Detail</button></div>
-            </div>
-            <div class="order" data-s="dibatalkan">
-                <div>
-                    <h3>Kursus</h3><small>Nama Pelanggan · No.WhatsApp</small><small>Tanggal &amp; jam pertemuan</small>
-                </div>
-                <div class="acts"><span class="pill"
-                        style="background:#fff;box-shadow:0 4px 8px rgba(0,0,0,.12)">Dibatalkan</span><button
-                        class="btn light">Detail</button></div>
-            </div>
-        </section>
-    </div>
-    <script>
-        const q = document.getElementById('q'), fs = document.querySelectorAll('.filters .pill'), os = document.querySelectorAll('.order'); let cur = 'all';
-        function run() {const t = (q ? q.value : '').toLowerCase(); os.forEach(o => {const ok = (cur == 'all' || o.dataset.s == cur) && o.textContent.toLowerCase().includes(t); o.classList.toggle('hidden', !ok)})}
-        fs.forEach(b => b.onclick = () => {fs.forEach(x => x.classList.remove('on')); b.classList.add('on'); cur = b.dataset.f; run()});
-        if (q) q.oninput = run;
-        document.querySelectorAll('.out').forEach(b => b.onclick = () => location.href = 'login.html');
-    </script>
-</body>
 
+            <h2 id="adminName">Memuat...</h2>
+            <span class="tag">Admin</span>
+
+            <div class="stats">
+                <div>
+                    <b id="countMenunggu">0</b>
+                    Menunggu
+                </div>
+
+                <div>
+                    <b id="countDiproses">0</b>
+                    Diproses
+                </div>
+
+                <div>
+                    <b id="countSelesai">0</b>
+                    Selesai
+                </div>
+            </div>
+
+            <button class="out" id="logoutButton">Keluar</button>
+        </aside>
+
+        <section>
+
+            <h1>Kelola Pemesanan</h1>
+
+            <input
+                class="search"
+                id="q"
+                placeholder="Cari nama pelanggan atau layanan..."
+                aria-label="Cari">
+
+            <div class="filters">
+                <button class="pill on" data-f="all">Semua</button>
+                <button class="pill" data-f="menunggu">Menunggu</button>
+                <button class="pill" data-f="diproses">Diproses</button>
+                <button class="pill" data-f="dibatalkan">Dibatalkan</button>
+                <button class="pill" data-f="selesai">Selesai</button>
+            </div>
+
+            <p id="message" style="margin:15px 0;"></p>
+
+            <div id="bookingList"></div>
+
+        </section>
+
+    </div>
+
+    <script>
+        // =====================================
+        // KONFIGURASI
+        // =====================================
+
+        const API_URL = 'http://localhost:4000/graphql';
+
+        // Gunakan nama localStorage yang sama dengan login.html
+        const token = localStorage.getItem('salonToken');
+
+        const bookingList = document.getElementById('bookingList');
+        const message = document.getElementById('message');
+        const searchInput = document.getElementById('q');
+
+        let bookings = [];
+        let currentFilter = 'all';
+
+
+        // =====================================
+        // GRAPHQL REQUEST
+        // =====================================
+
+        async function graphqlRequest(query, variables = {}) {
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? {
+                        'Authorization': `Bearer ${token}`
+                    } : {})
+                },
+
+                body: JSON.stringify({
+                    query,
+                    variables
+                })
+            });
+
+            let result;
+
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error('Respons server tidak valid.');
+            }
+
+            if (!response.ok || result.errors) {
+
+                const graphqlError = result.errors?.[0];
+
+                const error = new Error(
+                    graphqlError?.message ||
+                    'Terjadi kesalahan server.'
+                );
+
+                error.code = graphqlError?.extensions?.code;
+
+                throw error;
+            }
+
+            return result.data;
+        }
+
+
+        // =====================================
+        // CEK LOGIN DAN ROLE ADMIN
+        // =====================================
+
+        async function checkAdmin() {
+
+            if (!token) {
+                alert('Silakan login terlebih dahulu.');
+                location.href = 'login.html';
+                return false;
+            }
+
+            const data = await graphqlRequest(`
+                query {
+                    me {
+                        id_user
+                        nama
+                        email
+                        role
+                    }
+                }
+            `);
+
+            const user = data.me;
+
+            if (!user) {
+                throw new Error('Data akun tidak ditemukan.');
+            }
+
+            if (user.role !== 'admin') {
+                alert('Akun ini tidak memiliki akses admin.');
+                location.href = 'riwayat.html';
+                return false;
+            }
+
+            document.getElementById('adminName').textContent =
+                user.nama || 'Admin';
+
+            // Perbarui informasi pengguna yang tersimpan
+            localStorage.setItem('salonUser', JSON.stringify(user));
+
+            return true;
+        }
+
+
+        // =====================================
+        // FORMAT TANGGAL
+        // =====================================
+
+        function formatDate(value) {
+
+            if (!value) return '-';
+
+            const date = new Date(value);
+
+            if (isNaN(date.getTime())) return value;
+
+            return date.toLocaleString('id-ID', {
+                dateStyle: 'long',
+                timeStyle: 'short'
+            });
+        }
+
+
+        // =====================================
+        // AMBIL NAMA LAYANAN
+        // =====================================
+
+        function getServiceNames(booking) {
+
+            const names = (booking.bookingServices || [])
+                .map(item => item.service?.nama_service)
+                .filter(Boolean);
+
+            return names.length
+                ? names.join(', ')
+                : 'Layanan tidak tersedia';
+        }
+
+
+        // =====================================
+        // AMBIL BOOKING DARI DATABASE
+        // =====================================
+
+        async function loadBookings() {
+
+            bookingList.innerHTML =
+                '<p>Memuat data pemesanan...</p>';
+
+            try {
+
+                const data = await graphqlRequest(`
+                    query {
+                        bookings {
+                            id_booking
+                            nama_pemesan
+                            no_wa
+                            detail
+                            tanggal_booking
+                            status
+                            catatan_admin
+
+                            bookingServices {
+                                service {
+                                    nama_service
+                                }
+                            }
+                        }
+                    }
+                `);
+
+                bookings = data.bookings || [];
+
+                message.textContent = '';
+                renderBookings();
+
+            } catch (error) {
+
+                bookingList.innerHTML = '';
+
+                message.style.color = 'red';
+                message.textContent =
+                    'Gagal mengambil booking: ' + error.message;
+
+                // Jangan hapus sesi hanya karena gagal mengambil booking.
+                console.error('Gagal memuat booking:', error);
+            }
+        }
+
+
+        // =====================================
+        // HITUNG STATISTIK
+        // =====================================
+
+        function updateStats() {
+
+            document.getElementById('countMenunggu').textContent =
+                bookings.filter(b => b.status === 'menunggu').length;
+
+            document.getElementById('countDiproses').textContent =
+                bookings.filter(b => b.status === 'diproses').length;
+
+            document.getElementById('countSelesai').textContent =
+                bookings.filter(b => b.status === 'selesai').length;
+        }
+
+
+        // =====================================
+        // TAMPILKAN BOOKING
+        // =====================================
+
+        function renderBookings() {
+
+            updateStats();
+
+            const keyword = searchInput.value.toLowerCase().trim();
+
+            const filtered = bookings.filter(booking => {
+
+                const serviceNames = getServiceNames(booking);
+
+                const matchesFilter =
+                    currentFilter === 'all' ||
+                    booking.status === currentFilter;
+
+                const searchable = (
+                    booking.nama_pemesan + ' ' +
+                    booking.no_wa + ' ' +
+                    serviceNames
+                ).toLowerCase();
+
+                return matchesFilter && searchable.includes(keyword);
+            });
+
+            bookingList.innerHTML = '';
+
+            if (!filtered.length) {
+
+                bookingList.innerHTML =
+                    '<p style="margin-top:20px;">Tidak ada pemesanan ditemukan.</p>';
+
+                return;
+            }
+
+            filtered.forEach(booking => {
+
+                const order = document.createElement('div');
+                order.className = 'order';
+
+                const statusLabels = {
+                    menunggu: 'Menunggu',
+                    diproses: 'Diproses',
+                    selesai: 'Selesai',
+                    dibatalkan: 'Dibatalkan'
+                };
+
+                const statusClass = booking.status === 'selesai'
+                    ? 'pill black'
+                    : 'pill';
+
+                let actions = '';
+
+                if (booking.status === 'menunggu') {
+
+                    actions = `
+                        <button class="pill on" data-action="accept">
+                            Terima
+                        </button>
+
+                        <button class="btn light" data-action="reject">
+                            Tolak
+                        </button>
+                    `;
+
+                } else if (booking.status === 'diproses') {
+
+                    actions = `
+                        <button class="pill on" data-action="finish">
+                            Selesaikan
+                        </button>
+
+                        <button class="btn light" data-action="cancel">
+                            Batalkan
+                        </button>
+                    `;
+
+                } else {
+
+                    actions = `
+                        <button class="btn light" data-action="detail">
+                            Detail
+                        </button>
+                    `;
+                }
+
+                order.innerHTML = `
+                    <div>
+                        <h3>${escapeHTML(getServiceNames(booking))}</h3>
+
+                        <small>
+                            ${escapeHTML(booking.nama_pemesan)}
+                            · ${escapeHTML(booking.no_wa)}
+                        </small>
+
+                        <small>
+                            ${escapeHTML(formatDate(booking.tanggal_booking))}
+                        </small>
+
+                        <small>
+                            ID Booking:
+                            ${escapeHTML(String(booking.id_booking))}
+                        </small>
+                    </div>
+
+                    <div class="acts">
+                        <span class="${statusClass}">
+                            ${statusLabels[booking.status] || escapeHTML(booking.status)}
+                        </span>
+
+                        ${actions}
+                    </div>
+                `;
+
+                const buttons = order.querySelectorAll('[data-action]');
+
+                buttons.forEach(button => {
+
+                    button.addEventListener('click', () => {
+
+                        handleAction(
+                            button.dataset.action,
+                            booking
+                        );
+                    });
+                });
+
+                bookingList.appendChild(order);
+            });
+        }
+
+
+        // =====================================
+        // AMANKAN TEKS DARI DATABASE
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+        }
+
+
+        // =====================================
+        // AKSI ADMIN
+        // =====================================
+
+        async function handleAction(action, booking) {
+
+            if (action === 'detail') {
+
+                alert(
+                    'Detail Booking\n\n' +
+                    'ID: ' + booking.id_booking + '\n' +
+                    'Nama: ' + booking.nama_pemesan + '\n' +
+                    'WhatsApp: ' + booking.no_wa + '\n' +
+                    'Layanan: ' + getServiceNames(booking) + '\n' +
+                    'Tanggal: ' + formatDate(booking.tanggal_booking) + '\n' +
+                    'Detail: ' + (booking.detail || '-') + '\n' +
+                    'Status: ' + booking.status + '\n' +
+                    'Catatan Admin: ' + (booking.catatan_admin || '-')
+                );
+
+                return;
+            }
+
+            const actionMap = {
+
+                accept: {
+                    status: 'diproses',
+                    label: 'menerima'
+                },
+
+                reject: {
+                    status: 'dibatalkan',
+                    label: 'menolak'
+                },
+
+                finish: {
+                    status: 'selesai',
+                    label: 'menyelesaikan'
+                },
+
+                cancel: {
+                    status: 'dibatalkan',
+                    label: 'membatalkan'
+                }
+            };
+
+            const selected = actionMap[action];
+
+            if (!selected) return;
+
+            const confirmed = confirm(
+                `Yakin ingin ${selected.label} booking ${booking.nama_pemesan}?`
+            );
+
+            if (!confirmed) return;
+
+            try {
+
+                message.style.color = 'inherit';
+                message.textContent = 'Memperbarui status booking...';
+
+                await graphqlRequest(`
+                    mutation UpdateBookingStatus(
+                        $id: ID!,
+                        $status: String!
+                    ) {
+                        updateBookingStatus(
+                            id: $id,
+                            status: $status
+                        ) {
+                            id_booking
+                            status
+                        }
+                    }
+                `, {
+                    id: String(booking.id_booking),
+                    status: selected.status
+                });
+
+                message.style.color = 'green';
+                message.textContent =
+                    'Status booking berhasil diperbarui!';
+
+                await loadBookings();
+
+            } catch (error) {
+
+                message.style.color = 'red';
+                message.textContent =
+                    'Gagal memperbarui booking: ' + error.message;
+
+            }
+        }
+
+
+        // =====================================
+        // FILTER STATUS
+        // =====================================
+
+        document.querySelectorAll('.filters .pill').forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                document.querySelectorAll('.filters .pill')
+                    .forEach(item => item.classList.remove('on'));
+
+                button.classList.add('on');
+
+                currentFilter = button.dataset.f;
+
+                renderBookings();
+            });
+        });
+
+
+        // =====================================
+        // PENCARIAN
+        // =====================================
+
+        searchInput.addEventListener('input', renderBookings);
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById('logoutButton')
+            .addEventListener('click', () => {
+
+                const confirmed = confirm(
+                    'Yakin ingin keluar dari akun admin?'
+                );
+
+                if (!confirmed) return;
+
+                localStorage.removeItem('salonToken');
+                localStorage.removeItem('salonUser');
+
+                location.href = 'login.html';
+            });
+
+
+        // =====================================
+        // MULAI DASHBOARD
+        // =====================================
+
+        async function init() {
+
+            try {
+
+                const isAdmin = await checkAdmin();
+
+                if (!isAdmin) return;
+
+                await loadBookings();
+
+            } catch (error) {
+
+                console.error('Gagal memeriksa akun admin:', error);
+
+                if (
+                    error.code === 'UNAUTHENTICATED' ||
+                    error.message.toLowerCase().includes('unauthenticated')
+                ) {
+
+                    localStorage.removeItem('salonToken');
+                    localStorage.removeItem('salonUser');
+
+                    alert('Sesi login tidak valid atau sudah berakhir. Silakan login kembali.');
+
+                    location.href = 'login.html';
+                    return;
+                }
+
+                message.style.color = 'red';
+                message.textContent =
+                    'Tidak dapat membuka dashboard: ' + error.message;
+            }
+        }
+
+        init();
+
+    </script>
+
+</body>
 </html>
