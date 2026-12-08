@@ -144,32 +144,79 @@ updateAccountLink();
 
         let currentBookingId = null;
 
-        // GRAPHQL REQUEST
-        async function graphqlRequest(query, variables = {}) {
-            const token = localStorage.getItem('salonToken');
+        
+// GRAPHQL REQUEST
+async function graphqlRequest(query, variables = {}) {
+    const token = localStorage.getItem('salonToken');
 
-            const response = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(token ? {
-                        'Authorization': `Bearer ${token}`
-                    } : {})
-                },
-                body: JSON.stringify({ query, variables })
-            });
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            ...(token ? {
+                'Authorization': `Bearer ${token}`
+            } : {})
+        },
+        body: JSON.stringify({ query, variables })
+    });
 
-            const result = await response.json();
+    const result = await response.json();
 
-            if (!response.ok || result.errors) {
-                throw new Error(
-                    result.errors?.[0]?.message ||
-                    'Terjadi kesalahan pada server.'
-                );
+    if (!response.ok || result.errors) {
+        throw new Error(
+            result.errors?.[0]?.message ||
+            'Terjadi kesalahan pada server.'
+        );
+    }
+
+    return result.data;
+}
+
+// AMBIL PROFIL PELANGGAN
+async function loadCustomerProfile() {
+    const token = localStorage.getItem('salonToken');
+
+    if (!token) {
+        console.warn('Token login tidak ditemukan.');
+        return;
+    }
+
+    try {
+        const data = await graphqlRequest(`
+            query {
+                me {
+                    id_user
+                    nama
+                    no_wa
+                    email
+                    role
+                }
             }
+        `);
 
-            return result.data;
+        const customer = data.me;
+
+        if (!customer) {
+            throw new Error('Profil pelanggan tidak ditemukan.');
         }
+
+        document.getElementById('nm').value =
+            customer.nama || '';
+
+        document.getElementById('wa').value =
+            customer.no_wa || '';
+
+        console.log('Profil berhasil dimuat:', customer);
+
+    } catch (error) {
+        console.error('Gagal mengambil profil:', error);
+        alert('Gagal mengambil profil: ' + error.message);
+    }
+}
+
+// JALANKAN SAAT HALAMAN DIBUKA
+loadCustomerProfile();
+
 
         // ATUR PILIHAN LAYANAN
         checkboxes.forEach(checkbox => {
