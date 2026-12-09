@@ -844,3 +844,101 @@ h2 {
         margin-bottom: 20px;
     }
 }
+
+/* =====================================
+   BOOKING - INFORMASI HARGA
+   Khusus halaman booking.html
+===================================== */
+
+.booking-price-info {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    background: var(--cream);
+    border-radius: 16px;
+}
+
+.booking-price-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: .8rem;
+}
+
+.booking-price-list {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.booking-price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem .9rem;
+    background: #fff;
+    border-radius: 10px;
+    font-size: .9rem;
+}
+
+.booking-price-item span:last-child {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.booking-option {
+    margin-top: .8rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.booking-option label {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+}
+
+.booking-option select {
+    width: 100%;
+    padding: .8rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--input);
+    font: inherit;
+}
+
+.booking-total {
+    margin-top: 1.2rem;
+    padding: 1.2rem;
+    background: var(--tan);
+    border-radius: 14px;
+}
+
+.booking-total p {
+    font-size: .9rem;
+    margin-bottom: .3rem;
+}
+
+.booking-total strong {
+    font-size: 1.5rem;
+}
+
+.booking-selected-list {
+    margin-top: .7rem;
+    padding-left: 1.2rem;
+    font-size: .9rem;
+}
+
+.booking-selected-list li {
+    margin-bottom: .3rem;
+}
+
+@media (max-width: 500px) {
+    .booking-price-item {
+        font-size: .82rem;
+        padding: .7rem;
+    }
+
+    .booking-total strong {
+        font-size: 1.3rem;
+    }
+}
