@@ -1,17 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Beranda | LPK Onny Salon</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* TAMPILAN AVATAR DAN ULASAN */
+        .reviews .review {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .reviews .review-avatar {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reviews .review-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .reviews .review-name {
+            font-weight: 600;
+            margin: 0 0 5px;
+        }
+
+        .reviews .review-date {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin: 4px 0;
+        }
+
+        .reviews .review-comment {
+            margin-top: 7px;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -53,9 +92,10 @@
 
         <h2>Our Services</h2>
 
-        <!-- Data layanan diambil dari backend GraphQL -->
         <div id="services" class="services">
+
             <p>Memuat layanan...</p>
+
         </div>
 
     </section>
@@ -64,31 +104,28 @@
     <!-- CUSTOMER REVIEWS -->
     <section class="sec">
 
-        <h2>
-            <a href="ulasan.html">Ulasan Pelanggan</a>
-        </h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+    <div class="review-heading">
+    <h2>
+        <a href="ulasan.html">Ulasan Pelanggan</a>
+    </h2>
 
-        <div class="reviews">
+    <div id="overallRating" class="overall-rating">
+        <strong>0.0</strong>
+        <span>★</span>
+        <small>dari 5 (0 ulasan)</small>
+    </div>
+</div>
 
-            <article class="review">
-                <div class="stars">★★★★★</div>
-                <p>Hasilnya bagus sesuai sama request</p>
-            </article>
+    <a href="ulasan.html#tambah" class="btn light"
+        style="border-radius: 999px;">
+        Tambahkan Ulasan +
+    </a>
+</div>
 
-            <article class="review">
-                <div class="stars">★★★★★</div>
-                <p>Bajunya nyaman dipakai, will recommend to friends</p>
-            </article>
+        <div class="reviews" id="customerReviews">
 
-            <article class="review">
-                <div class="stars">★★★★★</div>
-                <p>Hasilnya bagus sesuai sama request</p>
-            </article>
-
-            <article class="review">
-                <div class="stars">★★★★★</div>
-                <p>Hasilnya bagus sesuai sama request</p>
-            </article>
+            <p>Memuat ulasan pelanggan...</p>
 
         </div>
 
@@ -107,8 +144,11 @@
                 <div class="map" role="img" aria-label="Peta lokasi"></div>
 
                 <div class="social">
+
                     <a href="#" aria-label="Facebook">f</a>
+
                     <a href="#" aria-label="WhatsApp">W</a>
+
                 </div>
 
             </div>
@@ -128,22 +168,285 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- ACCOUNT NAVIGATION -->
     <script>
+
         const accountLink = document.querySelector('.user');
 
-function updateAccountLink() {
-    const token = localStorage.getItem('salonToken');
+        function updateAccountLink() {
 
-    if (accountLink) {
-        accountLink.href = token ? 'riwayat.html' : 'login.html';
-    }
-}
+            const token = localStorage.getItem('salonToken');
 
-updateAccountLink();
+            if (accountLink) {
+                accountLink.href = token
+                    ? 'riwayat.html'
+                    : 'login.html';
+            }
+
+        }
+
+        updateAccountLink();
+
     </script>
 
+
+    <!-- CUSTOMER REVIEWS -->
+    <script>
+
+        const API_URL = 'http://localhost:4000/graphql';
+
+        const reviewsContainer =
+            document.getElementById('customerReviews');
+
+
+        // =====================================
+        // GRAPHQL REQUEST
+        // =====================================
+
+        async function graphqlRequest(query) {
+
+            const response = await fetch(API_URL, {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    query
+                })
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.errors) {
+
+                throw new Error(
+                    result.errors?.[0]?.message ||
+                    'Gagal mengambil data.'
+                );
+
+            }
+
+            return result.data;
+
+        }
+
+
+        // =====================================
+        // AVATAR CUSTOMER
+        // =====================================
+
+        function getAvatarPath(filename) {
+
+            const validAvatars = [
+                'avatar1.png',
+                'avatar2.png',
+                'avatar3.png',
+                'avatar4.png',
+                'avatar5.png'
+            ];
+
+            const avatar = validAvatars.includes(filename)
+                ? filename
+                : 'avatar1.png';
+
+            return `picture/${avatar}`;
+
+        }
+
+
+        // =====================================
+        // MEMBUAT KARTU ULASAN
+        // =====================================
+
+        function createReviewCard(review) {
+
+            const article = document.createElement('article');
+
+            article.className = 'review';
+
+
+            // AVATAR
+            const avatar = document.createElement('img');
+
+            avatar.className = 'review-avatar';
+
+            avatar.src = getAvatarPath(review.user?.foto);
+
+            avatar.alt = 'Avatar ' +
+                (review.user?.nama || 'Pelanggan');
+
+            avatar.onerror = function () {
+
+                this.onerror = null;
+
+                this.src = 'picture/avatar1.png';
+
+            };
+
+
+            // KONTEN
+            const content = document.createElement('div');
+
+            content.className = 'review-content';
+
+
+            // NAMA CUSTOMER
+            const name = document.createElement('p');
+
+            name.className = 'review-name';
+
+            name.textContent =
+                review.user?.nama || 'Pelanggan';
+
+
+            // RATING
+            const stars = document.createElement('div');
+
+            stars.className = 'stars';
+
+            const rating = Math.min(
+                5,
+                Math.max(1, Number(review.rating) || 1)
+            );
+
+            stars.textContent = '★'.repeat(rating);
+
+
+            // KOMENTAR
+            const comment = document.createElement('p');
+
+            comment.className = 'review-comment';
+
+            comment.textContent =
+                review.komentar || 'Tidak ada komentar.';
+
+
+            // SUSUN KARTU
+            content.append(
+                name,
+                stars,
+                comment
+            );
+
+            article.append(
+                avatar,
+                content
+            );
+
+            return article;
+
+        }
+
+
+        // =====================================
+        // MEMUAT ULASAN DARI DATABASE
+        // =====================================
+
+        async function loadCustomerReviews() {
+
+            try {
+
+                const data = await graphqlRequest(`
+
+                    query {
+
+                        reviews {
+
+                            id_review
+
+                            rating
+
+                            komentar
+
+                            created_at
+
+                            user {
+
+                                id_user
+
+                                nama
+
+                                foto
+
+                            }
+
+                        }
+
+                    }
+
+                `);
+
+                const reviews = data.reviews || [];
+
+                reviewsContainer.innerHTML = '';
+                // Menghitung rating kumulatif
+const totalRating = reviews.reduce(
+    (total, review) => total + Number(review.rating),
+    0
+);
+
+const averageRating = reviews.length
+    ? (totalRating / reviews.length).toFixed(1)
+    : '0.0';
+
+document.getElementById('overallRating').innerHTML = `
+    <strong>${averageRating}</strong>
+    <span>★</span>
+    <small>dari 5 (${reviews.length} ulasan)</small>
+`;
+
+
+                if (reviews.length === 0) {
+
+                    reviewsContainer.innerHTML =
+                        '<p>Belum ada ulasan pelanggan.</p>';
+
+                    return;
+
+                }
+
+
+                // Tampilkan maksimal 4 ulasan terbaru
+                reviews.slice(0, 4).forEach(review => {
+
+                    const card = createReviewCard(review);
+
+                    reviewsContainer.appendChild(card);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(
+                    'Gagal memuat ulasan pelanggan:',
+                    error
+                );
+
+                reviewsContainer.innerHTML =
+                    '<p>Ulasan pelanggan belum dapat dimuat.</p>';
+
+            }
+
+        }
+
+
+        // =====================================
+        // JALANKAN
+        // =====================================
+
+        loadCustomerReviews();
+
+    </script>
+
+
+    <!-- SCRIPT UTAMA -->
     <script src="script.js"></script>
 
 </body>
+
 </html>

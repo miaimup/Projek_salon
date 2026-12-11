@@ -942,3 +942,1868 @@ h2 {
         font-size: 1.3rem;
     }
 }
+
+
+/* =====================================
+   BOOKING - PILIHAN LAYANAN DAN JENIS JASA
+===================================== */
+
+.booking-service-section,
+.booking-type-section {
+    background: var(--cream);
+    padding: 1.4rem;
+    border-radius: 18px;
+    margin-bottom: 1.2rem;
+}
+
+.booking-service-section > label,
+.booking-type-section > label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Pilihan kategori layanan */
+
+.booking-service-section .checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+}
+
+.booking-service-section .checks label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #ead8ca;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.booking-service-section .checks label:has(input:checked) {
+    background: #ead8ca;
+    border-color: #b98c6d;
+}
+
+.booking-service-section .checks input {
+    accent-color: #9b7156;
+    width: 17px;
+    height: 17px;
+}
+
+.booking-service-section .hint,
+.booking-type-section .hint {
+    color: #88766a;
+    font-size: .85rem;
+    margin-top: .9rem;
+    line-height: 1.5;
+}
+
+/* Dropdown jenis jasa */
+
+.price-options {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+
+.price-option {
+    display: none;
+    background: #fff;
+    padding: 1.1rem;
+    border-radius: 13px;
+    border: 1px solid #ead8ca;
+    animation: bookingFade .2s ease;
+}
+
+.price-option.show {
+    display: block;
+}
+
+.price-option label {
+    display: block;
+    margin-bottom: .7rem;
+    color: #73523f;
+}
+
+.price-option select {
+    width: 100%;
+    padding: .9rem 1rem;
+    border: 1px solid #e4d4c8;
+    border-radius: 10px;
+    background: #faf7f3;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.price-option select:focus {
+    border-color: #b98c6d;
+    box-shadow: 0 0 0 3px rgba(185, 140, 109, .15);
+}
+
+/* Rincian harga */
+
+.price-summary {
+    background: #f5eee7;
+    padding: 1.4rem;
+    border-radius: 18px;
+    margin: 1.2rem 0;
+    border: 1px solid #ead8ca;
+}
+
+.price-summary h3 {
+    margin-bottom: 1rem;
+    color: #73523f;
+}
+
+.price-summary ul {
+    list-style: none;
+    padding: 0;
+    margin: .8rem 0;
+}
+
+.price-summary li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem;
+    margin-bottom: .5rem;
+    background: #fff;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.price-total {
+    background: #e8d2c0;
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #654832;
+}
+
+.price-note {
+    color: #88766a;
+    font-size: .8rem;
+    margin-top: .7rem;
+}
+
+@keyframes bookingFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .booking-service-section,
+    .booking-type-section,
+    .price-summary {
+        padding: 1rem;
+    }
+
+    .booking-service-section .checks {
+        grid-template-columns: 1fr;
+    }
+
+    .price-summary li {
+        font-size: .85rem;
+    }
+}
+
+
+/* Summary jasa tanpa box */
+#priceList li {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #e5ddd4;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px 0;
+    margin: 0;
+}
+
+/* Total pembayaran tetap menonjol */
+.price-total {
+    background: #e6d5bf;
+    border: none;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 24px;
+}
+
+
+/* ==================================
+   HALAMAN AKUN & RIWAYAT PEMESANAN
+================================== */
+
+.dash {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 48px 36px;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: 36px;
+}
+
+/* Kartu profil */
+.profile {
+    background: #fff;
+    border: 1px solid #eee5dc;
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 28px rgba(75, 55, 38, 0.08);
+    position: sticky;
+    top: 30px;
+}
+
+.profile .pic {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #eadfd3;
+    border: 5px solid #f7f1eb;
+    margin: 0 auto 22px;
+}
+
+.profile h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #44362b;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.profile p {
+    color: #88796d;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.profile .out {
+    margin-top: 18px;
+    background: #806044;
+    color: #fff;
+    padding: 13px;
+    transition: .2s ease;
+}
+
+.profile .out:hover {
+    background: #624831;
+}
+
+/* Judul riwayat */
+.dash section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #44362b;
+    margin-bottom: 22px !important;
+}
+
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.filters .pill {
+    border: 1px solid #e6ddd3;
+    background: #f2eee9;
+    color: #665548;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.filters .pill:hover {
+    background: #e8d9c8;
+}
+
+.filters .pill.on {
+    background: #806044;
+    border-color: #806044;
+    color: #fff;
+}
+
+
+/* Kartu pesanan */
+#bookingList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px 24px;
+    background: #fff;
+    border: 1px solid #eee5dc;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 0;
+    box-shadow: 0 6px 20px rgba(75, 55, 38, 0.07);
+}
+
+.order h3 {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #44362b;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eee5dc;
+    margin: 0 0 4px;
+}
+
+.order p {
+    margin: 0;
+    color: #716357;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.order button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+}
+
+.order button:hover {
+    opacity: .85;
+}
+
+/* Tampilan HP */
+@media (max-width: 800px) {
+    .dash {
+        grid-template-columns: 1fr;
+        padding: 28px 18px;
+        gap: 28px;
+    }
+
+    .profile {
+        position: static;
+    }
+
+    .dash section h1 {
+        font-size: 27px;
+    }
+
+    .order {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .order h3,
+    .order button {
+        grid-column: 1;
+    }
+
+    .order button {
+        justify-self: stretch;
+    }
+}
+
+/* Avatar Profil */
+.profile .pic {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #f2eee9;
+    border: 4px solid #eee5dc;
+    margin: 0 auto 18px;
+}
+
+.avatar-title {
+    font-size: 15px;
+    color: #665548;
+    margin-bottom: 12px;
+}
+
+.avatar-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.avatar-options button {
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+    border: 2px solid #e6ddd3;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.avatar-options button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-options button:hover {
+    transform: scale(1.08);
+}
+
+.avatar-options button.selected {
+    border: 3px solid #806044;
+    background: #f2e7dc;
+}
+
+.avatar-message {
+    font-size: 12px;
+    color: #806044;
+    min-height: 18px;
+}
+
+:root {
+    --tan: #D0A685;
+    --peach: #F2CFB1;
+    --cream: #F7EEE8;
+    --input: #E8DFD8;
+    --ink: #1a1411;
+    --muted: #8a7d74;
+    --font: 'Playfair Display', Georgia, serif
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.5
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    background: var(--input)
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    line-height: 1.2
+}
+
+h2 {
+    font-size: 1.9rem;
+    margin-bottom: 1rem
+}
+
+/* Navbar */
+.nav {
+    background: rgba(209, 166, 132, 0.15);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.1rem 1rem;
+    position: relative
+}
+
+.nav a {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff
+}
+
+.nav a.active {
+    color: var(--ink)
+}
+
+.nav .book {
+    background: rgba(255, 255, 255, .3);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    padding: .3rem 1.4rem
+}
+
+.nav .user {
+    position: absolute;
+    right: 1.5rem;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #fff;
+    border-radius: 50%
+}
+
+/* Buttons & inputs */
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 12px;
+    background: var(--tan);
+    color: var(--ink);
+    font: inherit;
+    padding: .8rem 2.5rem;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: #c29672
+}
+
+.btn.dark {
+    background: #000;
+    color: #fff;
+    border-radius: 999px;
+    padding: .6rem 1.4rem
+}
+
+.btn.light {
+    background: #fff;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .12)
+}
+
+.field {
+    margin-bottom: 1.1rem
+}
+
+.field label {
+    display: block;
+    margin-bottom: .4rem;
+    font-size: .95rem
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--input);
+    padding: .9rem 1rem;
+    font: inherit;
+    font-size: .95rem
+}
+
+.field textarea {
+    min-height: 120px;
+    resize: vertical
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--muted)
+}
+
+.pill {
+    display: inline-block;
+    border: 0;
+    border-radius: 999px;
+    background: var(--input);
+    padding: .45rem 1.4rem;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer
+}
+
+.pill.on {
+    background: var(--tan)
+}
+
+.pill.black {
+    background: #000;
+    color: #fff
+}
+
+/* Hero */
+.hero {
+    min-height: 700px;
+    margin-top: -74px;                
+    padding: calc(74px + 3rem) 2rem 3rem;  
+    background: url(picture/banner_salon.jpg) right top/cover, var(--tan);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    max-width: 12ch
+}
+
+.hero .btn {
+    align-self: flex-start
+}
+
+/* Sections */
+.sec {
+    padding: 2.5rem 2rem
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem
+}
+
+.card-img {
+    height: 280px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    background-color: #6b5b4b;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .2)
+}
+
+.stars {
+    color: #cfc800;
+    font-size: 1.4rem;
+    letter-spacing: 2px
+}
+
+.reviews {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem
+}
+
+.review {
+    flex: 0 0 250px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+    padding: 1.2rem
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem
+}
+
+.review-grid .review {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    flex: initial;
+    box-shadow: 0 0 10px rgba(208, 166, 133, .6)
+}
+
+.avatar {
+    flex: 0 0 56px;
+    height: 56px;
+    border: 3px solid var(--tan);
+    border-radius: 50%
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem
+}
+
+.rating strong {
+    font-size: 3.2rem
+}
+
+/* About */
+.page-title {
+    background: var(--tan);
+    padding: 2.5rem 2rem;
+    font-size: 2.2rem;
+    font-weight: 700
+}
+
+.about {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 2rem;
+    align-items: center
+}
+
+.about img,
+.round {
+    border-radius: 28px;
+    width: 100%;
+    aspect-ratio: 1/1.1;
+    object-fit: cover
+}
+
+.about h1 {
+    font-size: 2.4rem
+}
+
+.band {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 300px);
+    gap: 2rem;
+    align-items: center
+}
+
+.band img {
+    border-radius: 28px;
+    aspect-ratio: 3/2;
+    object-fit: cover
+}
+
+.folio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    text-align: center
+}
+
+.folio img {
+    border-radius: 28px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: auto;
+    max-width: 210px
+}
+
+/* Footer */
+.foot {
+    background: var(--cream);
+    padding: 2rem
+}
+
+.foot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-size: .85rem
+}
+
+.map {
+    width: 210px;
+    height: 140px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #dcdcd0, #c9d6bd)
+}
+
+.social {
+    display: flex;
+    gap: .8rem;
+    margin-top: 1rem
+}
+
+.social a {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1877f2;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700
+}
+
+.social a+a {
+    background: #25d366
+}
+
+/* Login */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh
+}
+
+.split .photo {
+    background: url(picture/gambar_login.jpg) center/cover, linear-gradient(160deg, #a89b8c, #7a5a42)
+}
+
+.split main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem
+}
+
+.split h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 2rem
+}
+
+.form-box {
+    width: 100%;
+    max-width: 340px
+}
+
+.tabs {
+    display: flex;
+    background: var(--peach);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem
+}
+
+.tabs button {
+    flex: 1;
+    border: 0;
+    background: none;
+    padding: 1rem;
+    font: inherit;
+    cursor: pointer
+}
+
+.tabs button.on {
+    background: var(--tan);
+    border-radius: 12px
+}
+
+.center {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: .9rem
+}
+
+.center a {
+    color: var(--tan)
+}
+
+.hidden {
+    display: none !important
+}
+
+/* Dashboard */
+.dash {
+    display: grid;
+    grid-template-columns: minmax(260px, 490px) 1fr;
+    gap: 3rem;
+    padding: 3rem 2rem;
+    align-items: start
+}
+
+.profile {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    padding: 2rem;
+    text-align: center
+}
+
+.profile .pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #d9d9d9;
+    margin: 0 auto 1rem
+}
+
+.profile h2 {
+    margin-bottom: .4rem
+}
+
+.tag {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    border-radius: 999px;
+    padding: .15rem 1.2rem;
+    font-size: .9rem
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 1.5rem 0
+}
+
+.stats div {
+    background: #ffeadb;
+    border-radius: 14px;
+    padding: .8rem 1rem;
+    font-size: .8rem
+}
+
+.stats b {
+    display: block;
+    font-size: 1.6rem
+}
+
+.out {
+    display: block;
+    width: 100%;
+    background: #d9d9d9;
+    border: 0;
+    border-radius: 14px;
+    padding: .9rem;
+    font: inherit;
+    cursor: pointer
+}
+
+.search {
+    width: 100%;
+    border: 0;
+    border-radius: 20px;
+    background: #d9d9d9;
+    padding: 1rem 1.5rem;
+    font: inherit;
+    font-size: .9rem;
+    margin: 1rem 0
+}
+
+.filters {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem
+}
+
+.order {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem
+}
+
+.order h3 {
+    font-size: 1.2rem
+}
+
+.order small {
+    display: block;
+    font-size: .8rem
+}
+
+.acts {
+    display: flex;
+    gap: .5rem;
+    align-items: center
+}
+
+.acts .pill {
+    padding: .45rem 1.1rem
+}
+
+.acts .btn.light {
+    padding: .45rem 1.4rem;
+    border-radius: 999px;
+    font-size: .9rem
+}
+
+/* Booking */
+.book-wrap {
+    max-width: 640px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem
+}
+
+.checks {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap
+}
+
+.checks label {
+    background: var(--input);
+    border-radius: 999px;
+    padding: .45rem 1.2rem;
+    cursor: pointer;
+    font-size: .9rem
+}
+
+.checks input {
+    display: none
+}
+
+.checks label:has(input:checked) {
+    background: var(--tan)
+}
+
+.hint {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .4rem
+}
+
+.status-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.notice {
+    font-size: .85rem;
+    color: var(--muted)
+}
+
+.wa {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background: var(--cream);
+    border-radius: 16px;
+    text-align: center
+}
+
+.wa a {
+    display: inline-block;
+    margin-top: .6rem;
+    background: #25d366;
+    color: #fff;
+    padding: .6rem 1.5rem;
+    border-radius: 999px
+}
+
+@media(max-width:800px) {
+
+    .split,
+    .dash,
+    .about,
+    .band {
+        grid-template-columns: 1fr
+    }
+
+    .split .photo {
+        min-height: 220px
+    }
+
+    .nav {
+        gap: 1rem;
+        padding-right: 3.5rem
+    }
+
+    .hero {
+        background: linear-gradient(0deg, var(--tan) 30%, rgba(208, 166, 133, .4)), url(img/hero.jpg) center/cover, var(--tan)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important
+    }
+}
+
+
+/* Layanan dari database */
+#services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.service-card {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.05);
+}
+
+.service-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.65)
+    );
+    color: white;
+}
+
+.service-overlay h3 {
+    margin: 0;
+    font-size: 28px;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    #services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #services {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Kartu layanan bisa diklik */
+.service-card {
+    cursor: pointer;
+}
+
+/* Background gelap popup */
+.service-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.service-modal.active {
+    display: flex;
+}
+
+/* Kotak popup */
+.service-modal-content {
+    position: relative;
+    background: #eeeeee;
+    width: 100%;
+    max-width: 850px;
+    min-height: 420px;
+    padding: 25px 40px 35px;
+    border-radius: 18px;
+    color: #111;
+    animation: popupFade 0.25s ease;
+}
+
+/* Judul layanan */
+.service-modal-content h2 {
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 15px;
+}
+
+/* Foto dan deskripsi */
+.modal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.modal-body img {
+    width: 225px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.modal-description {
+    flex: 1;
+}
+
+.modal-description h3 {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.modal-description p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 45px;
+}
+
+/* Tombol pesan */
+#modalBookButton {
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#modalBookButton:hover {
+    background: #444;
+}
+
+/* Tombol tutup */
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* Animasi */
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .service-modal-content {
+        padding: 35px 20px 25px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .modal-body img {
+        width: 100%;
+        height: 230px;
+    }
+
+    .modal-description {
+        width: 100%;
+    }
+
+    .modal-description p {
+        margin-bottom: 20px;
+    }
+}
+
+/* =====================================
+   BOOKING - INFORMASI HARGA
+   Khusus halaman booking.html
+===================================== */
+
+.booking-price-info {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    background: var(--cream);
+    border-radius: 16px;
+}
+
+.booking-price-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: .8rem;
+}
+
+.booking-price-list {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.booking-price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem .9rem;
+    background: #fff;
+    border-radius: 10px;
+    font-size: .9rem;
+}
+
+.booking-price-item span:last-child {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.booking-option {
+    margin-top: .8rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.booking-option label {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+}
+
+.booking-option select {
+    width: 100%;
+    padding: .8rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--input);
+    font: inherit;
+}
+
+.booking-total {
+    margin-top: 1.2rem;
+    padding: 1.2rem;
+    background: var(--tan);
+    border-radius: 14px;
+}
+
+.booking-total p {
+    font-size: .9rem;
+    margin-bottom: .3rem;
+}
+
+.booking-total strong {
+    font-size: 1.5rem;
+}
+
+.booking-selected-list {
+    margin-top: .7rem;
+    padding-left: 1.2rem;
+    font-size: .9rem;
+}
+
+.booking-selected-list li {
+    margin-bottom: .3rem;
+}
+
+@media (max-width: 500px) {
+    .booking-price-item {
+        font-size: .82rem;
+        padding: .7rem;
+    }
+
+    .booking-total strong {
+        font-size: 1.3rem;
+    }
+}
+
+
+/* =====================================
+   BOOKING - PILIHAN LAYANAN DAN JENIS JASA
+===================================== */
+
+.booking-service-section,
+.booking-type-section {
+    background: var(--cream);
+    padding: 1.4rem;
+    border-radius: 18px;
+    margin-bottom: 1.2rem;
+}
+
+.booking-service-section > label,
+.booking-type-section > label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Pilihan kategori layanan */
+
+.booking-service-section .checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+}
+
+.booking-service-section .checks label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #ead8ca;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.booking-service-section .checks label:has(input:checked) {
+    background: #ead8ca;
+    border-color: #b98c6d;
+}
+
+.booking-service-section .checks input {
+    accent-color: #9b7156;
+    width: 17px;
+    height: 17px;
+}
+
+.booking-service-section .hint,
+.booking-type-section .hint {
+    color: #88766a;
+    font-size: .85rem;
+    margin-top: .9rem;
+    line-height: 1.5;
+}
+
+/* Dropdown jenis jasa */
+
+.price-options {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+
+.price-option {
+    display: none;
+    background: #fff;
+    padding: 1.1rem;
+    border-radius: 13px;
+    border: 1px solid #ead8ca;
+    animation: bookingFade .2s ease;
+}
+
+.price-option.show {
+    display: block;
+}
+
+.price-option label {
+    display: block;
+    margin-bottom: .7rem;
+    color: #73523f;
+}
+
+.price-option select {
+    width: 100%;
+    padding: .9rem 1rem;
+    border: 1px solid #e4d4c8;
+    border-radius: 10px;
+    background: #faf7f3;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.price-option select:focus {
+    border-color: #b98c6d;
+    box-shadow: 0 0 0 3px rgba(185, 140, 109, .15);
+}
+
+/* Rincian harga */
+
+.price-summary {
+    background: #f5eee7;
+    padding: 1.4rem;
+    border-radius: 18px;
+    margin: 1.2rem 0;
+    border: 1px solid #ead8ca;
+}
+
+.price-summary h3 {
+    margin-bottom: 1rem;
+    color: #73523f;
+}
+
+.price-summary ul {
+    list-style: none;
+    padding: 0;
+    margin: .8rem 0;
+}
+
+.price-summary li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem;
+    margin-bottom: .5rem;
+    background: #fff;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.price-total {
+    background: #e8d2c0;
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #654832;
+}
+
+.price-note {
+    color: #88766a;
+    font-size: .8rem;
+    margin-top: .7rem;
+}
+
+@keyframes bookingFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .booking-service-section,
+    .booking-type-section,
+    .price-summary {
+        padding: 1rem;
+    }
+
+    .booking-service-section .checks {
+        grid-template-columns: 1fr;
+    }
+
+    .price-summary li {
+        font-size: .85rem;
+    }
+}
+
+
+/* Summary jasa tanpa box */
+#priceList li {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #e5ddd4;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px 0;
+    margin: 0;
+}
+
+/* Total pembayaran tetap menonjol */
+.price-total {
+    background: #e6d5bf;
+    border: none;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 24px;
+}
+
+
+/* ==================================
+   HALAMAN AKUN & RIWAYAT PEMESANAN
+================================== */
+
+.dash {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 48px 36px;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: 36px;
+}
+
+/* Kartu profil */
+.profile {
+    background: #fff;
+    border: 1px solid #eee5dc;
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 28px rgba(75, 55, 38, 0.08);
+    position: sticky;
+    top: 30px;
+}
+
+.profile .pic {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #eadfd3;
+    border: 5px solid #f7f1eb;
+    margin: 0 auto 22px;
+}
+
+.profile h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #44362b;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.profile p {
+    color: #88796d;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.profile .out {
+    margin-top: 18px;
+    background: #806044;
+    color: #fff;
+    padding: 13px;
+    transition: .2s ease;
+}
+
+.profile .out:hover {
+    background: #624831;
+}
+
+/* Judul riwayat */
+.dash section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #44362b;
+    margin-bottom: 22px !important;
+}
+
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.filters .pill {
+    border: 1px solid #e6ddd3;
+    background: #f2eee9;
+    color: #665548;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.filters .pill:hover {
+    background: #e8d9c8;
+}
+
+.filters .pill.on {
+    background: #806044;
+    border-color: #806044;
+    color: #fff;
+}
+
+
+/* Kartu pesanan */
+#bookingList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px 24px;
+    background: #fff;
+    border: 1px solid #eee5dc;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 0;
+    box-shadow: 0 6px 20px rgba(75, 55, 38, 0.07);
+}
+
+.order h3 {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #44362b;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eee5dc;
+    margin: 0 0 4px;
+}
+
+.order p {
+    margin: 0;
+    color: #716357;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.order button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+}
+
+.order button:hover {
+    opacity: .85;
+}
+
+/* Tampilan HP */
+@media (max-width: 800px) {
+    .dash {
+        grid-template-columns: 1fr;
+        padding: 28px 18px;
+        gap: 28px;
+    }
+
+    .profile {
+        position: static;
+    }
+
+    .dash section h1 {
+        font-size: 27px;
+    }
+
+    .order {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .order h3,
+    .order button {
+        grid-column: 1;
+    }
+
+    .order button {
+        justify-self: stretch;
+    }
+}
+
+/* Avatar Profil */
+.profile .pic {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #f2eee9;
+    border: 4px solid #eee5dc;
+    margin: 0 auto 18px;
+}
+
+.avatar-title {
+    font-size: 15px;
+    color: #665548;
+    margin-bottom: 12px;
+}
+
+.avatar-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.avatar-options button {
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+    border: 2px solid #e6ddd3;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.avatar-options button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-options button:hover {
+    transform: scale(1.08);
+}
+
+.avatar-options button.selected {
+    border: 3px solid #806044;
+    background: #f2e7dc;
+}
+
+.avatar-message {
+    font-size: 12px;
+    color: #806044;
+    min-height: 18px;
+}
+
+/* STAR RATING */
+#ratingInput {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+#ratingInput button {
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+#ratingInput button.active {
+    color: #d4bd35;
+}
+
+#ratingInput button:hover {
+    transform: scale(1.15);
+}
+
+.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0 20px;
+}
+
+.overall-rating strong {
+    font-size: 32px;
+}
+
+.overall-rating span {
+    color: #c5c83b;
+    font-size: 28px;
+}
+
+.overall-rating small {
+    font-size: 14px;
+}

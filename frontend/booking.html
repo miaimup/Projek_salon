@@ -27,91 +27,110 @@
 
     <form id="bookingForm">
 
-        <div class="field">
-            <label for="nm">Nama Pemesan</label>
-            <input id="nm" type="text" required placeholder="Ketik Nama Disini...">
+        
+<div class="field">
+    <label for="nm">Nama Pemesan</label>
+    <input id="nm" type="text" required placeholder="Ketik Nama Disini...">
+</div>
+
+<div class="field">
+    <label for="wa">Nomor WhatsApp</label>
+    <input id="wa" type="tel" required placeholder="Masukkan nomor WhatsApp...">
+</div>
+
+
+<div class="field booking-service-section">
+    <label>Pilih Layanan</label>
+
+    <div class="checks">
+        <label>
+            <input type="checkbox" name="s" value="Sewa Baju">
+            Sewa Baju
+        </label>
+
+        <label>
+            <input type="checkbox" name="s" value="Hair Do">
+            Hair Do
+        </label>
+
+        <label>
+            <input type="checkbox" name="s" value="Make Up">
+            Make Up
+        </label>
+
+        <label>
+            <input type="checkbox" name="s" value="Kursus" id="kursus">
+            Kursus
+        </label>
+    </div>
+
+    <p class="hint">
+        Pilih layanan yang Anda inginkan.
+        Bisa memilih lebih dari satu, kecuali Kursus.
+    </p>
+</div>
+
+<!-- BAGIAN 2: JENIS JASA DAN HARGA -->
+<div class="field booking-type-section">
+    <label>Jenis Jasa &amp; Harga</label>
+
+    <p class="hint">
+        Pilih jenis jasa sesuai layanan yang telah dipilih.
+    </p>
+
+    <div class="price-options">
+
+        <div class="price-option" id="option-sewa">
+            <label for="type-sewa"><strong>Jenis Sewa Baju</strong></label>
+            <select id="type-sewa">
+                <option value="Adat" data-price="500000">Adat - Rp500.000</option>
+                <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
+                <option value="Pawai" data-price="250000">Pawai - Rp250.000</option>
+            </select>
         </div>
 
-        <div class="field">
-            <label for="wa">No. WhatsApp</label>
-            <input id="wa" type="tel" required placeholder="Berikan Nomor Anda Yang Aktif...">
+        <div class="price-option" id="option-hair">
+            <label for="type-hair"><strong>Jenis Hair Do</strong></label>
+            <select id="type-hair">
+                <option value="Reguler" data-price="250000">Reguler - Rp250.000</option>
+                <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
+            </select>
         </div>
 
-        <div class="field">
-            <label>Layanan</label>
-
-            <div class="checks">
-                <label>
-                    <input type="checkbox" name="s" value="Sewa Baju">
-                    Sewa Baju
-                </label>
-
-                <label>
-                    <input type="checkbox" name="s" value="Hair Do">
-                    Hair Do
-                </label>
-
-                <label>
-                    <input type="checkbox" name="s" value="Make Up">
-                    Make Up
-                </label>
-
-                <label>
-                    <input type="checkbox" name="s" value="Kursus" id="kursus">
-                    Kursus
-                </label>
-            </div>
-
-            <p class="hint">
-                Pilih layanan yang Anda inginkan
-                (bisa lebih dari satu, kecuali Kursus).
-            </p>
-
-            <div class="price-options">
-
-                <div class="price-option" id="option-sewa">
-                    <label for="type-sewa"><strong>Jenis Sewa Baju</strong></label>
-                    <select id="type-sewa">
-                        <option value="Adat" data-price="500000">Adat - Rp500.000</option>
-                        <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
-                        <option value="Pawai" data-price="250000">Pawai - Rp250.000</option>
-                    </select>
-                </div>
-
-                <div class="price-option" id="option-hair">
-                    <label for="type-hair"><strong>Jenis Hair Do</strong></label>
-                    <select id="type-hair">
-                        <option value="Reguler" data-price="250000">Reguler - Rp250.000</option>
-                        <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
-                    </select>
-                </div>
-
-                <div class="price-option" id="option-makeup">
-                    <label for="type-makeup"><strong>Jenis Make Up</strong></label>
-                    <select id="type-makeup">
-                        <option value="Reguler" data-price="250000">Reguler - Rp250.000</option>
-                        <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
-                    </select>
-                </div>
-
-                <div class="price-option" id="option-kursus">
-                    <label for="type-kursus"><strong>Jenis Kursus</strong></label>
-                    <select id="type-kursus">
-                        <option value="Make Up" data-price="5000000">Kursus Make Up - Rp5.000.000</option>
-                        <option value="Hair Do" data-price="5000000">Kursus Hair Do - Rp5.000.000</option>
-                    </select>
-                </div>
-
-            </div>
+        <div class="price-option" id="option-makeup">
+            <label for="type-makeup"><strong>Jenis Make Up</strong></label>
+            <select id="type-makeup">
+                <option value="Reguler" data-price="250000">Reguler - Rp250.000</option>
+                <option value="Pengantin" data-price="1500000">Pengantin - Rp1.500.000</option>
+            </select>
         </div>
 
-        <div class="price-summary" id="priceSummary">
-            <h3>Rincian Harga</h3>
-            <p id="priceEmpty">Pilih layanan untuk melihat harga.</p>
-            <ul id="priceList"></ul>
-            <p class="price-total" id="priceTotal">Total: Rp0</p>
-            <p class="price-note">Harga dihitung berdasarkan jenis layanan yang dipilih.</p>
+        <div class="price-option" id="option-kursus">
+            <label for="type-kursus"><strong>Jenis Kursus</strong></label>
+            <select id="type-kursus">
+                <option value="Make Up" data-price="5000000">Kursus Make Up - Rp5.000.000</option>
+                <option value="Hair Do" data-price="5000000">Kursus Hair Do - Rp5.000.000</option>
+            </select>
         </div>
+
+    </div>
+</div>
+
+
+        
+<div class="price-summary" id="priceSummary">
+    <h3>Rincian Pesanan</h3>
+
+    <p id="priceEmpty">Pilih layanan untuk melihat harga.</p>
+
+    <ul id="priceList"></ul>
+
+    <div class="price-total">
+        <span>Total Pembayaran</span>
+        <strong id="priceTotal">Rp0</strong>
+    </div>
+</div>
+
 
         <div class="field">
             <label for="dt">Detail</label>
@@ -223,6 +242,7 @@ function getSelectedPrices() {
     return selected;
 }
 
+
 function updatePriceDisplay() {
     const selected = getSelectedPrices();
     const list = document.getElementById('priceList');
@@ -237,13 +257,22 @@ function updatePriceDisplay() {
         total += item.price;
 
         const li = document.createElement('li');
-        li.textContent = `${item.description}: ${formatRupiah(item.price)}`;
+
+        const name = document.createElement('span');
+        name.textContent = item.description;
+
+        const price = document.createElement('strong');
+        price.textContent = formatRupiah(item.price);
+
+        li.appendChild(name);
+        li.appendChild(price);
         list.appendChild(li);
     });
 
     empty.style.display = selected.length ? 'none' : 'block';
-    totalElement.textContent = `Total: ${formatRupiah(total)}`;
+    totalElement.textContent = formatRupiah(total);
 }
+
 
 function updateServiceOptions() {
     checkboxes.forEach(checkbox => {

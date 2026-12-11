@@ -28,7 +28,41 @@
 
         <!-- PROFIL PENGGUNA -->
         <aside class="profile">
-            <div class="pic"></div>
+
+            <img
+                id="profileAvatar"
+                class="pic"
+                src="picture/avatar1.png"
+                alt="Avatar profil"
+            >
+
+            <h3 class="avatar-title">Pilih Avatar</h3>
+
+            <div class="avatar-options" id="avatarOptions">
+
+                <button type="button" data-avatar="avatar1.png" aria-label="Avatar 1">
+                    <img src="picture/avatar1.png" alt="Avatar 1">
+                </button>
+
+                <button type="button" data-avatar="avatar2.png" aria-label="Avatar 2">
+                    <img src="picture/avatar2.png" alt="Avatar 2">
+                </button>
+
+                <button type="button" data-avatar="avatar3.png" aria-label="Avatar 3">
+                    <img src="picture/avatar3.png" alt="Avatar 3">
+                </button>
+
+                <button type="button" data-avatar="avatar4.png" aria-label="Avatar 4">
+                    <img src="picture/avatar4.png" alt="Avatar 4">
+                </button>
+
+                <button type="button" data-avatar="avatar5.png" aria-label="Avatar 5">
+                    <img src="picture/avatar5.png" alt="Avatar 5">
+                </button>
+
+            </div>
+
+            <p id="avatarMessage" class="avatar-message"></p>
 
             <h2 id="profileName">Memuat nama...</h2>
             <p id="profileEmail">Memuat email...</p>
@@ -36,9 +70,10 @@
 
             <br>
 
-            <button class="out" id="logoutButton">
+            <button class="out" id="logoutButton" type="button">
                 Keluar
             </button>
+
         </aside>
 
         <!-- RIWAYAT PEMESANAN -->
@@ -50,11 +85,27 @@
 
             <!-- FILTER STATUS -->
             <div class="filters">
-                <button class="pill on" data-f="all">Semua</button>
-                <button class="pill" data-f="menunggu">Menunggu</button>
-                <button class="pill" data-f="selesai">Selesai</button>
-                <button class="pill" data-f="dibatalkan">Dibatalkan</button>
-                <button class="pill" data-f="diproses">Diproses</button>
+
+                <button class="pill on" data-f="all" type="button">
+                    Semua
+                </button>
+
+                <button class="pill" data-f="menunggu" type="button">
+                    Menunggu
+                </button>
+
+                <button class="pill" data-f="selesai" type="button">
+                    Selesai
+                </button>
+
+                <button class="pill" data-f="dibatalkan" type="button">
+                    Dibatalkan
+                </button>
+
+                <button class="pill" data-f="diproses" type="button">
+                    Diproses
+                </button>
+
             </div>
 
             <!-- DAFTAR BOOKING -->
@@ -68,307 +119,569 @@
 
     </div>
 
-    
-<script>
-const API_URL = 'http://localhost:4000/graphql';
-const token = localStorage.getItem('salonToken');
+    <script>
 
-// =====================================
-// NAVIGASI AKUN
-// =====================================
+        const API_URL = 'http://localhost:4000/graphql';
+        const token = localStorage.getItem('salonToken');
 
-const accountLink = document.querySelector('.user');
+        // =====================================
+        // NAVIGASI AKUN
+        // =====================================
 
-if (accountLink) {
-    accountLink.href = token ? 'riwayat.html' : 'login.html';
-}
+        const accountLink = document.querySelector('.user');
 
-// =====================================
-// GRAPHQL REQUEST
-// =====================================
+        if (accountLink) {
+            accountLink.href = token ? 'riwayat.html' : 'login.html';
+        }
 
-async function graphqlRequest(query) {
-    const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ query })
-    });
 
-    const result = await response.json();
+        // =====================================
+        // GRAPHQL REQUEST
+        // =====================================
 
-    if (!response.ok || result.errors) {
-        throw new Error(
-            result.errors?.[0]?.message ||
-            'Gagal mengambil data dari server.'
-        );
-    }
+        async function graphqlRequest(query) {
 
-    return result.data;
-}
+            const response = await fetch(API_URL, {
+                method: 'POST',
 
-// =====================================
-// MEMUAT PROFIL
-// =====================================
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
 
-async function loadProfile() {
-    const nameElement = document.getElementById('profileName');
-    const emailElement = document.getElementById('profileEmail');
-    const phoneElement = document.getElementById('profilePhone');
+                body: JSON.stringify({
+                    query
+                })
+            });
 
-    const data = await graphqlRequest(`
-        query {
-            me {
-                id_user
-                nama
-                email
-                no_wa
-                foto
-                role
+            const result = await response.json();
+
+            if (!response.ok || result.errors) {
+                throw new Error(
+                    result.errors?.[0]?.message ||
+                    'Gagal mengambil data dari server.'
+                );
+            }
+
+            return result.data;
+        }
+
+
+        // =====================================
+        // MEMUAT PROFIL
+        // =====================================
+
+        async function loadProfile() {
+
+            const nameElement = document.getElementById('profileName');
+            const emailElement = document.getElementById('profileEmail');
+            const phoneElement = document.getElementById('profilePhone');
+
+            const data = await graphqlRequest(`
+                query {
+                    me {
+                        id_user
+                        nama
+                        email
+                        no_wa
+                        foto
+                        role
+                    }
+                }
+            `);
+
+            const user = data.me;
+
+            if (!user) {
+                throw new Error('Data pengguna tidak ditemukan.');
+            }
+
+            nameElement.textContent =
+                user.nama || 'Nama belum tersedia';
+
+            emailElement.textContent =
+                user.email || 'Email belum tersedia';
+
+            phoneElement.textContent =
+                user.no_wa || 'Nomor WhatsApp belum tersedia';
+
+
+            // Daftar avatar yang tersedia
+            const validAvatars = [
+                'avatar1.png',
+                'avatar2.png',
+                'avatar3.png',
+                'avatar4.png',
+                'avatar5.png'
+            ];
+
+            // Gunakan avatar yang tersimpan di database
+            // Jika belum ada atau tidak valid, gunakan avatar1
+            const selectedAvatar = validAvatars.includes(user.foto)
+                ? user.foto
+                : 'avatar1.png';
+
+
+            // Simpan avatar default jika belum ada
+            if (!validAvatars.includes(user.foto)) {
+                await saveAvatar(selectedAvatar);
+            }
+
+            displayAvatar(selectedAvatar);
+
+            setupAvatarOptions();
+        }
+
+
+        // =====================================
+        // MENAMPILKAN AVATAR
+        // =====================================
+
+        function displayAvatar(filename) {
+
+            const avatar = document.getElementById('profileAvatar');
+
+            // Gambar berada di folder frontend/picture/
+            avatar.src = `picture/${filename}`;
+
+            // Tandai avatar yang sedang dipilih
+            document.querySelectorAll('#avatarOptions button')
+                .forEach(button => {
+
+                    const isSelected =
+                        button.dataset.avatar === filename;
+
+                    button.classList.toggle('selected', isSelected);
+
+                    button.setAttribute(
+                        'aria-pressed',
+                        String(isSelected)
+                    );
+                });
+        }
+
+
+        // =====================================
+        // MENYIMPAN AVATAR KE DATABASE
+        // =====================================
+
+        async function saveAvatar(filename) {
+
+            const message = document.getElementById('avatarMessage');
+
+            // Validasi nama file avatar
+            if (!/^avatar[1-5]\.png$/.test(filename)) {
+                throw new Error('Pilihan avatar tidak valid.');
+            }
+
+            try {
+
+                const data = await graphqlRequest(`
+                    mutation {
+                        updateUser(foto: "${filename}") {
+                            id_user
+                            foto
+                        }
+                    }
+                `);
+
+                return data.updateUser;
+
+            } catch (error) {
+
+                if (message) {
+                    message.textContent =
+                        'Gagal menyimpan avatar: ' + error.message;
+                }
+
+                throw error;
             }
         }
-    `);
 
-    const user = data.me;
 
-    if (!user) {
-        throw new Error('Data pengguna tidak ditemukan.');
-    }
+        // =====================================
+        // MEMILIH AVATAR
+        // =====================================
 
-    nameElement.textContent = user.nama || 'Nama belum tersedia';
-    emailElement.textContent = user.email || 'Email belum tersedia';
-    phoneElement.textContent = user.no_wa || 'Nomor WhatsApp belum tersedia';
-}
+        function setupAvatarOptions() {
 
-// =====================================
-// MEMUAT RIWAYAT BOOKING
-// =====================================
+            const options =
+                document.querySelectorAll('#avatarOptions button');
 
-let allBookings = [];
-let currentFilter = 'all';
+            const message =
+                document.getElementById('avatarMessage');
 
-async function loadBookings() {
-    const bookingList = document.getElementById('bookingList');
+            options.forEach(button => {
 
-    bookingList.innerHTML = '<p>Memuat riwayat pemesanan...</p>';
+                button.addEventListener('click', async () => {
 
-    const data = await graphqlRequest(`
-        query {
-            myBookings {
-                id_booking
-                nama_pemesan
-                no_wa
-                detail
-                tanggal_booking
-                status
-                catatan_admin
-                bookingServices {
-                    service {
-                        nama_service
+                    const filename = button.dataset.avatar;
+
+                    if (!/^avatar[1-5]\.png$/.test(filename)) {
+                        return;
                     }
+
+                    // Cegah klik berulang saat menyimpan
+                    options.forEach(option => {
+                        option.disabled = true;
+                    });
+
+                    message.textContent = 'Menyimpan avatar...';
+
+                    try {
+
+                        await saveAvatar(filename);
+
+                        displayAvatar(filename);
+
+                        message.textContent =
+                            'Avatar berhasil disimpan!';
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        message.textContent =
+                            'Gagal menyimpan avatar. ' + error.message;
+
+                    } finally {
+
+                        options.forEach(option => {
+                            option.disabled = false;
+                        });
+                    }
+                });
+            });
+        }
+
+
+        // =====================================
+        // MEMUAT RIWAYAT BOOKING
+        // =====================================
+
+        let allBookings = [];
+        let currentFilter = 'all';
+
+        async function loadBookings() {
+
+            const bookingList =
+                document.getElementById('bookingList');
+
+            bookingList.innerHTML =
+                '<p>Memuat riwayat pemesanan...</p>';
+
+            const data = await graphqlRequest(`
+                query {
+                    myBookings {
+                        id_booking
+                        nama_pemesan
+                        no_wa
+                        detail
+                        tanggal_booking
+                        status
+                        catatan_admin
+
+                        bookingServices {
+                            service {
+                                nama_service
+                            }
+                        }
+                    }
+                }
+            `);
+
+            allBookings = data.myBookings || [];
+
+            renderBookings();
+        }
+
+
+        // =====================================
+        // MENAMPILKAN BOOKING
+        // =====================================
+
+        function renderBookings() {
+
+            const bookingList =
+                document.getElementById('bookingList');
+
+            const filteredBookings = allBookings.filter(booking => {
+
+                return currentFilter === 'all' ||
+                    booking.status === currentFilter;
+
+            });
+
+            bookingList.innerHTML = '';
+
+            if (filteredBookings.length === 0) {
+
+                bookingList.innerHTML =
+                    '<p>Belum ada riwayat pemesanan untuk kategori ini.</p>';
+
+                return;
+            }
+
+            filteredBookings.forEach(booking => {
+
+                const card = document.createElement('div');
+
+                card.className = 'order';
+                card.dataset.s = booking.status;
+
+
+                // Nama layanan
+                const services = (booking.bookingServices || [])
+                    .map(item => item.service?.nama_service)
+                    .filter(Boolean)
+                    .join(', ');
+
+
+                // Tanggal booking
+                const parsedDate = booking.tanggal_booking
+                    ? new Date(booking.tanggal_booking)
+                    : null;
+
+                const date = parsedDate &&
+                    !isNaN(parsedDate.getTime())
+
+                    ? parsedDate.toLocaleString('id-ID', {
+                        dateStyle: 'long',
+                        timeStyle: 'short'
+                    })
+
+                    : 'Tanggal belum tersedia';
+
+
+                // Judul layanan
+                const title = document.createElement('h3');
+
+                title.textContent =
+                    services || 'Layanan tidak tersedia';
+
+
+                // Nama pemesan
+                const name = document.createElement('p');
+
+                name.textContent =
+                    `Nama pemesan: ${booking.nama_pemesan || '-'}`;
+
+
+                // Nomor WhatsApp
+                const phone = document.createElement('p');
+
+                phone.textContent =
+                    `WhatsApp: ${booking.no_wa || '-'}`;
+
+
+                // Tanggal
+                const dateElement = document.createElement('p');
+
+                dateElement.textContent =
+                    `Tanggal: ${date}`;
+
+
+                // Detail booking
+                const detail = document.createElement('p');
+
+                detail.textContent =
+                    `Detail: ${booking.detail || '-'}`;
+
+
+                // Status booking
+                const status = document.createElement('p');
+
+                status.textContent =
+                    `Status: ${booking.status || '-'}`;
+
+
+                // ID booking
+                const bookingId = document.createElement('p');
+
+                bookingId.textContent =
+                    `ID Booking: ${booking.id_booking}`;
+
+
+                card.append(
+                    title,
+                    name,
+                    phone,
+                    dateElement,
+                    detail,
+                    status,
+                    bookingId
+                );
+
+
+                // Catatan admin jika tersedia
+                if (booking.catatan_admin) {
+
+                    const note = document.createElement('p');
+
+                    note.textContent =
+                        `Catatan Admin: ${booking.catatan_admin}`;
+
+                    card.appendChild(note);
+                }
+
+
+                // Tombol batalkan booking
+                if (
+                    booking.status !== 'selesai' &&
+                    booking.status !== 'dibatalkan'
+                ) {
+
+                    const cancelButton =
+                        document.createElement('button');
+
+                    cancelButton.type = 'button';
+
+                    cancelButton.className = 'btn light';
+
+                    cancelButton.textContent =
+                        'Batalkan Pesanan';
+
+                    cancelButton.addEventListener('click', () => {
+
+                        cancelBooking(booking.id_booking);
+
+                    });
+
+                    card.appendChild(cancelButton);
+                }
+
+                bookingList.appendChild(card);
+            });
+        }
+
+
+        // =====================================
+        // FILTER BOOKING
+        // =====================================
+
+        const filters =
+            document.querySelectorAll('.filters .pill');
+
+        filters.forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                filters.forEach(item => {
+                    item.classList.remove('on');
+                });
+
+                button.classList.add('on');
+
+                currentFilter = button.dataset.f;
+
+                renderBookings();
+            });
+        });
+
+
+        // =====================================
+        // BATALKAN BOOKING
+        // =====================================
+
+        async function cancelBooking(id) {
+
+            const confirmation = confirm(
+                'Apakah kamu yakin ingin membatalkan pesanan ini?'
+            );
+
+            if (!confirmation) return;
+
+            try {
+
+                await graphqlRequest(`
+                    mutation {
+                        cancelBooking(id: "${id}")
+                    }
+                `);
+
+                alert('Pesanan berhasil dibatalkan.');
+
+                await loadBookings();
+
+            } catch (error) {
+
+                alert(
+                    'Gagal membatalkan pesanan: ' + error.message
+                );
+
+                console.error(error);
+            }
+        }
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById('logoutButton')
+            .addEventListener('click', () => {
+
+                if (confirm('Apakah kamu yakin ingin keluar?')) {
+
+                    localStorage.removeItem('salonToken');
+                    localStorage.removeItem('salonUser');
+
+                    window.location.href = 'login.html';
+                }
+            });
+
+
+        // =====================================
+        // JALANKAN HALAMAN
+        // =====================================
+
+        async function initializePage() {
+
+            if (!token) {
+
+                alert('Silakan masuk terlebih dahulu.');
+
+                window.location.href = 'login.html';
+
+                return;
+            }
+
+            try {
+
+                await loadProfile();
+
+                await loadBookings();
+
+            } catch (error) {
+
+                console.error(
+                    'Gagal memuat halaman:',
+                    error
+                );
+
+                document.getElementById('bookingList').textContent =
+                    'Gagal memuat riwayat: ' + error.message;
+
+                const errorMessage = error.message.toLowerCase();
+
+                if (
+                    errorMessage.includes('login') ||
+                    errorMessage.includes('token') ||
+                    errorMessage.includes('unauthenticated') ||
+                    errorMessage.includes('unauthorized')
+                ) {
+
+                    localStorage.removeItem('salonToken');
+                    localStorage.removeItem('salonUser');
+
+                    window.location.href = 'login.html';
                 }
             }
         }
-    `);
 
-    allBookings = data.myBookings || [];
+        initializePage();
 
-    renderBookings();
-}
-
-// =====================================
-// MENAMPILKAN BOOKING
-// =====================================
-
-function renderBookings() {
-    const bookingList = document.getElementById('bookingList');
-
-    const filteredBookings = allBookings.filter(booking => {
-        return currentFilter === 'all' ||
-            booking.status === currentFilter;
-    });
-
-    bookingList.innerHTML = '';
-
-    if (filteredBookings.length === 0) {
-        bookingList.innerHTML =
-            '<p>Belum ada riwayat pemesanan untuk kategori ini.</p>';
-        return;
-    }
-
-    filteredBookings.forEach(booking => {
-        const card = document.createElement('div');
-        card.className = 'order';
-        card.dataset.s = booking.status;
-
-        const services = (booking.bookingServices || [])
-            .map(item => item.service?.nama_service)
-            .filter(Boolean)
-            .join(', ');
-
-        const date = booking.tanggal_booking
-            ? new Date(booking.tanggal_booking).toLocaleString('id-ID', {
-                dateStyle: 'long',
-                timeStyle: 'short'
-            })
-            : '-';
-
-        const title = document.createElement('h3');
-        title.textContent = services || 'Layanan tidak tersedia';
-
-        const name = document.createElement('p');
-        name.textContent = `Nama pemesan: ${booking.nama_pemesan}`;
-
-        const phone = document.createElement('p');
-        phone.textContent = `WhatsApp: ${booking.no_wa || '-'}`;
-
-        const dateElement = document.createElement('p');
-        dateElement.textContent = `Tanggal: ${date}`;
-
-        const detail = document.createElement('p');
-        detail.textContent = `Detail: ${booking.detail || '-'}`;
-
-        const status = document.createElement('p');
-        status.textContent =
-            `Status: ${booking.status}`;
-
-        const bookingId = document.createElement('p');
-        bookingId.textContent =
-            `ID Booking: ${booking.id_booking}`;
-
-        card.append(
-            title,
-            name,
-            phone,
-            dateElement,
-            detail,
-            status,
-            bookingId
-        );
-
-        if (booking.catatan_admin) {
-            const note = document.createElement('p');
-            note.textContent =
-                `Catatan Admin: ${booking.catatan_admin}`;
-            card.appendChild(note);
-        }
-
-        if (
-            booking.status !== 'selesai' &&
-            booking.status !== 'dibatalkan'
-        ) {
-            const cancelButton = document.createElement('button');
-            cancelButton.type = 'button';
-            cancelButton.className = 'btn light';
-            cancelButton.textContent = 'Batalkan Pesanan';
-
-            cancelButton.addEventListener('click', () => {
-                cancelBooking(booking.id_booking);
-            });
-
-            card.appendChild(cancelButton);
-        }
-
-        bookingList.appendChild(card);
-    });
-}
-
-// =====================================
-// FILTER BOOKING
-// =====================================
-
-const filters = document.querySelectorAll('.filters .pill');
-
-filters.forEach(button => {
-    button.addEventListener('click', () => {
-        filters.forEach(item => item.classList.remove('on'));
-
-        button.classList.add('on');
-        currentFilter = button.dataset.f;
-
-        renderBookings();
-    });
-});
-
-// =====================================
-// BATALKAN BOOKING
-// =====================================
-
-async function cancelBooking(id) {
-    const confirmation = confirm(
-        'Apakah kamu yakin ingin membatalkan pesanan ini?'
-    );
-
-    if (!confirmation) return;
-
-    try {
-        await graphqlRequest(`
-            mutation {
-                cancelBooking(id: "${id}")
-            }
-        `);
-
-        alert('Pesanan berhasil dibatalkan.');
-
-        await loadBookings();
-
-    } catch (error) {
-        alert('Gagal membatalkan pesanan: ' + error.message);
-        console.error(error);
-    }
-}
-
-// =====================================
-// LOGOUT
-// =====================================
-
-document.getElementById('logoutButton')
-    .addEventListener('click', () => {
-        if (confirm('Apakah kamu yakin ingin keluar?')) {
-            localStorage.removeItem('salonToken');
-            localStorage.removeItem('salonUser');
-            window.location.href = 'login.html';
-        }
-    });
-
-// =====================================
-// JALANKAN HALAMAN
-// =====================================
-
-async function initializePage() {
-    if (!token) {
-        alert('Silakan masuk terlebih dahulu.');
-        window.location.href = 'login.html';
-        return;
-    }
-
-    try {
-        await loadProfile();
-        await loadBookings();
-
-    } catch (error) {
-        console.error('Gagal memuat halaman:', error);
-
-        document.getElementById('bookingList').textContent =
-            'Gagal memuat riwayat: ' + error.message;
-
-        if (
-            error.message.toLowerCase().includes('login') ||
-            error.message.toLowerCase().includes('token') ||
-            error.message.toLowerCase().includes('unauthenticated')
-        ) {
-            localStorage.removeItem('token');
-            window.location.href = 'login.html';
-        }
-    }
-}
-
-initializePage();
-</script>
-
+    </script>
 
 </body>
 </html>
-```
