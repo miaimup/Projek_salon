@@ -27,7 +27,7 @@
             <div class="form-box">
 
                 <!-- TAB MASUK DAN DAFTAR -->
-                <div class="tabs">
+                <div class="tabs" id="authTabs">
                     <button type="button" class="on" data-t="in">
                         Masuk
                     </button>
@@ -111,6 +111,8 @@
                         <input
                             id="p2"
                             type="password"
+                            minlength="8"
+                            maxlength="72"
                             required
                             placeholder="Masukan Kata Sandi Anda.....">
                     </div>
@@ -141,6 +143,45 @@
 
                 </form>
 
+                <!-- FORM VERIFIKASI OTP -->
+                <form id="otpForm" class="hidden">
+
+                    <div class="field">
+                        <label for="otp">Kode Verifikasi Email</label>
+                        <input
+                            id="otp"
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            autocomplete="one-time-code"
+                            required
+                            placeholder="Masukkan 6 digit kode OTP">
+                    </div>
+
+                    <div class="center">
+
+                        <p>
+                            Kode verifikasi telah dikirim ke email kamu.
+                            Periksa kotak masuk atau folder spam.
+                        </p>
+
+                        <button type="submit" class="btn" id="verifyOtpButton">
+                            Verifikasi OTP
+                        </button>
+
+                        <button type="button" class="btn" id="resendOtpButton">
+                            Kirim Ulang OTP
+                        </button>
+
+                        <p id="otpMessage" style="margin-top:.8rem"></p>
+
+                        <p id="resendOtpMessage" style="margin-top:.5rem"></p>
+
+                    </div>
+
+                </form>
+
             </div>
 
         </main>
@@ -148,14 +189,36 @@
     </div>
 
     <script>
+
         const API_URL = 'http://localhost:4000/graphql';
+
+        // DATA PENDAFTARAN SEMENTARA
+        let pendingRegistrationEmail = '';
+        let pendingRegistrationData = null;
+        let resendTimer = null;
+
+        // PERINGATAN JIKA PELANGGAN REFRESH ATAU MENINGGALKAN HALAMAN
+        window.addEventListener('beforeunload', function (event) {
+            if (pendingRegistrationData) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        });
+
+        // ELEMEN FORM
+        const loginForm = document.getElementById('in');
+        const registerForm = document.getElementById('up');
+        const otpForm = document.getElementById('otpForm');
+        const authTabs = document.getElementById('authTabs');
 
         // GANTI TAB MASUK / DAFTAR
         const tabs = document.querySelectorAll('[data-t]');
 
         function show(type) {
-            document.getElementById('in').classList.toggle('hidden', type !== 'in');
-            document.getElementById('up').classList.toggle('hidden', type !== 'up');
+            loginForm.classList.toggle('hidden', type !== 'in');
+            registerForm.classList.toggle('hidden', type !== 'up');
+
+            otpForm.classList.add('hidden');
 
             document.querySelectorAll('.tabs button').forEach(button => {
                 button.classList.toggle('on', button.dataset.t === type);
@@ -186,28 +249,126 @@
 
             if (!response.ok || result.errors) {
                 throw new Error(
-                    result.errors?.[0]?.message || 'Terjadi kesalahan pada server.'
+                    result.errors?.[0]?.message ||
+                    'Terjadi kesalahan pada server.'
                 );
             }
 
             return result.data;
         }
 
+        // COOLDOWN KIRIM ULANG OTP (60 DETIK)
+        function startResendCooldown() {
+            const button = document.getElementById('resendOtpButton');
+            const message = document.getElementById('resendOtpMessage');
+
+            let remaining = 20;
+
+            clearInterval(resendTimer);
+
+            button.disabled = true;
+            button.textContent = `Kirim ulang dalam ${remaining} detik`;
+
+            message.textContent = 'Tunggu sebelum meminta OTP baru.';
+            message.style.color = '';
+
+            resendTimer = setInterval(() => {
+                remaining--;
+
+                if (remaining <= 0) {
+                    clearInterval(resendTimer);
+                    resendTimer = null;
+
+                    button.disabled = false;
+                    button.textContent = 'Kirim Ulang OTP';
+
+                    message.textContent = 'Kamu sudah bisa meminta OTP baru.';
+                    return;
+                }
+
+                button.textContent = `Kirim ulang dalam ${remaining} detik`;
+            }, 1000);
+        }
+
+        // KIRIM ULANG OTP
+        document.getElementById('resendOtpButton')
+            .addEventListener('click', async () => {
+
+                const button = document.getElementById('resendOtpButton');
+                const message = document.getElementById('resendOtpMessage');
+                const otpMessage = document.getElementById('otpMessage');
+
+                if (!pendingRegistrationData) {
+                    message.textContent =
+                        'Data pendaftaran tidak ditemukan. Silakan daftar kembali.';
+
+                    message.style.color = 'red';
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = 'Mengirim OTP...';
+                message.textContent = '';
+
+                try {
+                    const data = await graphqlRequest(`
+                        mutation RequestRegistrationOtp(
+                            $nama: String!,
+                            $email: String!,
+                            $no_wa: String,
+                            $password: String!
+                        ) {
+                            requestRegistrationOtp(
+                                nama: $nama,
+                                email: $email,
+                                no_wa: $no_wa,
+                                password: $password
+                            )
+                        }
+                    `, pendingRegistrationData);
+
+                    if (data.requestRegistrationOtp !== true) {
+                        throw new Error('Pengiriman OTP gagal.');
+                    }
+
+                    document.getElementById('otp').value = '';
+
+                    otpMessage.textContent =
+                        'OTP baru berhasil dikirim. Periksa email kamu.';
+
+                    otpMessage.style.color = 'green';
+
+                    startResendCooldown();
+
+                } catch (error) {
+                    message.textContent = error.message;
+                    message.style.color = 'red';
+
+                    button.disabled = false;
+                    button.textContent = 'Kirim Ulang OTP';
+                }
+            });
+
         // LOGIN
-        document.getElementById('in').addEventListener('submit', async event => {
+        loginForm.addEventListener('submit', async event => {
             event.preventDefault();
 
             const email = document.getElementById('e1').value.trim();
             const password = document.getElementById('p1').value;
+
             const loginButton = document.getElementById('loginButton');
             const loginMessage = document.getElementById('loginMessage');
 
             loginButton.disabled = true;
             loginMessage.textContent = 'Sedang memproses login...';
+            loginMessage.style.color = '';
 
             try {
                 const data = await graphqlRequest(`
-                    mutation Login($email: String!, $password: String!) {
+                    mutation Login(
+                        $email: String!,
+                        $password: String!
+                    ) {
                         login(email: $email, password: $password) {
                             token
                             user {
@@ -224,26 +385,26 @@
                 const authData = data.login;
                 const user = authData.user;
 
-                // SIMPAN TOKEN DAN DATA USER
                 localStorage.setItem('salonToken', authData.token);
-                localStorage.setItem('salonUser', JSON.stringify(authData.user));
+
+                localStorage.setItem(
+                    'salonUser',
+                    JSON.stringify(authData.user)
+                );
 
                 alert('Login berhasil! Selamat datang, ' + user.nama);
 
-                // REDIRECT BERDASARKAN ROLE
                 if (user.role === 'admin') {
-
                     window.location.href = 'admin.html';
-
                 } else {
-
                     window.location.href = 'riwayat.html';
-
                 }
 
             } catch (error) {
 
-                loginMessage.textContent = 'Login gagal: ' + error.message;
+                loginMessage.textContent =
+                    'Login gagal: ' + error.message;
+
                 loginMessage.style.color = 'red';
 
             } finally {
@@ -253,8 +414,8 @@
             }
         });
 
-        // REGISTER
-        document.getElementById('up').addEventListener('submit', async event => {
+        // REGISTER: MEMINTA OTP
+        registerForm.addEventListener('submit', async event => {
             event.preventDefault();
 
             const nama = document.getElementById('n').value.trim();
@@ -263,30 +424,138 @@
             const password = document.getElementById('p2').value;
             const confirmPassword = document.getElementById('p3').value;
 
-            const registerButton = document.getElementById('registerButton');
-            const registerMessage = document.getElementById('registerMessage');
+            const registerButton =
+                document.getElementById('registerButton');
+
+            const registerMessage =
+                document.getElementById('registerMessage');
 
             if (password !== confirmPassword) {
-                alert('Konfirmasi kata sandi tidak cocok.');
+                registerMessage.textContent =
+                    'Konfirmasi kata sandi tidak cocok.';
+
+                registerMessage.style.color = 'red';
+                return;
+            }
+
+            if (password.length < 8 || password.length > 72) {
+                registerMessage.textContent =
+                    'Password harus terdiri dari 8 sampai 72 karakter.';
+
+                registerMessage.style.color = 'red';
                 return;
             }
 
             registerButton.disabled = true;
-            registerMessage.textContent = 'Sedang memproses pendaftaran...';
+
+            registerMessage.textContent =
+                'Sedang mengirim kode OTP ke email...';
+
+            registerMessage.style.color = '';
 
             try {
+
                 const data = await graphqlRequest(`
-                    mutation Register(
+                    mutation RequestRegistrationOtp(
                         $nama: String!,
                         $email: String!,
                         $no_wa: String,
                         $password: String!
                     ) {
-                        register(
+                        requestRegistrationOtp(
                             nama: $nama,
                             email: $email,
                             no_wa: $no_wa,
                             password: $password
+                        )
+                    }
+                `, {
+                    nama,
+                    email,
+                    no_wa,
+                    password
+                });
+
+                if (data.requestRegistrationOtp !== true) {
+                    throw new Error('Permintaan OTP gagal.');
+                }
+
+                pendingRegistrationEmail = email;
+
+                pendingRegistrationData = {
+                    nama,
+                    email,
+                    no_wa,
+                    password
+                };
+
+                registerForm.classList.add('hidden');
+                loginForm.classList.add('hidden');
+                otpForm.classList.remove('hidden');
+
+                authTabs.classList.add('hidden');
+
+                document.getElementById('otp').value = '';
+
+                document.getElementById('otpMessage').textContent =
+                    'OTP berhasil dikirim. Silakan periksa email kamu.';
+
+                document.getElementById('otpMessage').style.color =
+                    'green';
+
+                startResendCooldown();
+
+            } catch (error) {
+
+                registerMessage.textContent =
+                    'Pendaftaran gagal: ' + error.message;
+
+                registerMessage.style.color = 'red';
+
+            } finally {
+
+                registerButton.disabled = false;
+
+            }
+        });
+
+        // VERIFIKASI OTP
+        otpForm.addEventListener('submit', async event => {
+            event.preventDefault();
+
+            const otp = document.getElementById('otp').value.trim();
+
+            const verifyOtpButton =
+                document.getElementById('verifyOtpButton');
+
+            const otpMessage =
+                document.getElementById('otpMessage');
+
+            if (!/^\d{6}$/.test(otp)) {
+                otpMessage.textContent =
+                    'Kode OTP harus terdiri dari 6 digit angka.';
+
+                otpMessage.style.color = 'red';
+                return;
+            }
+
+            verifyOtpButton.disabled = true;
+
+            otpMessage.textContent =
+                'Sedang memverifikasi kode OTP...';
+
+            otpMessage.style.color = '';
+
+            try {
+
+                const data = await graphqlRequest(`
+                    mutation VerifyRegistrationOtp(
+                        $email: String!,
+                        $otp: String!
+                    ) {
+                        verifyRegistrationOtp(
+                            email: $email,
+                            otp: $otp
                         ) {
                             token
                             user {
@@ -298,31 +567,50 @@
                             }
                         }
                     }
-                `, { nama, email, no_wa, password });
+                `, {
+                    email: pendingRegistrationEmail,
+                    otp
+                });
 
-                const authData = data.register;
+                const authData = data.verifyRegistrationOtp;
+                const user = authData.user;
 
                 localStorage.setItem('salonToken', authData.token);
-                localStorage.setItem('salonUser', JSON.stringify(authData.user));
 
-                alert('Pendaftaran berhasil!');
+                localStorage.setItem(
+                    'salonUser',
+                    JSON.stringify(user)
+                );
 
-                // SEMUA AKUN BARU TETAP CUSTOMER
+                // HENTIKAN PERINGATAN SETELAH VERIFIKASI BERHASIL
+                pendingRegistrationData = null;
+                pendingRegistrationEmail = '';
+
+                clearInterval(resendTimer);
+                resendTimer = null;
+
+                alert(
+                    'Verifikasi berhasil! Selamat datang, ' +
+                    user.nama
+                );
+
                 window.location.href = 'riwayat.html';
 
             } catch (error) {
 
-                registerMessage.textContent = 'Pendaftaran gagal: ' + error.message;
-                registerMessage.style.color = 'red';
+                otpMessage.textContent =
+                    'Verifikasi gagal: ' + error.message;
+
+                otpMessage.style.color = 'red';
 
             } finally {
 
-                registerButton.disabled = false;
+                verifyOtpButton.disabled = false;
 
             }
         });
+
     </script>
 
 </body>
 </html>
-```

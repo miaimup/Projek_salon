@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -54,6 +55,28 @@
         #reviewMessage {
             margin-top: 12px;
         }
+
+        /* TOMBOL HAPUS ULASAN */
+        .delete-review-btn {
+            margin-top: 12px;
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #b84b4b;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .delete-review-btn:hover {
+            background: #963838;
+        }
+
+        .delete-review-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
@@ -87,7 +110,10 @@
                 </span>
 
                 <b>dari 5</b>
+
+                <span id="reviewCount"></span>
             </div>
+
         </div>
 
 
@@ -123,18 +149,20 @@
 
 
             <div class="field">
-    <label>Beri Rating</label>
 
-    <div id="ratingInput">
-    <button type="button" data-value="1">★</button>
-    <button type="button" data-value="2">★</button>
-    <button type="button" data-value="3">★</button>
-    <button type="button" data-value="4">★</button>
-    <button type="button" data-value="5">★</button>
-</div>
+                <label>Beri Rating</label>
 
-    <input type="hidden" id="r" value="5">
-</div>
+                <div id="ratingInput">
+                    <button type="button" data-value="1">★</button>
+                    <button type="button" data-value="2">★</button>
+                    <button type="button" data-value="3">★</button>
+                    <button type="button" data-value="4">★</button>
+                    <button type="button" data-value="5">★</button>
+                </div>
+
+                <input type="hidden" id="r" value="5">
+
+            </div>
 
 
             <button class="btn" id="submitReview" type="submit">
@@ -208,27 +236,53 @@
         const submitButton =
             document.getElementById('submitReview');
 
+        // DATA CUSTOMER YANG SEDANG LOGIN
+        let currentUser = null;
+
+        try {
+            currentUser = JSON.parse(
+                localStorage.getItem('salonUser') || 'null'
+            );
+        } catch (error) {
+            console.error('Data pengguna tidak valid:', error);
+        }
+
 
         // =====================================
-        // NAVIGASI AKUN
+        // RATING INPUT
         // =====================================
 
         const ratingInput = document.getElementById('ratingInput');
+
         const ratingValue = document.getElementById('r');
 
-ratingInput.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => {
-        const value = Number(button.dataset.value);
+        // Tampilkan default lima bintang
+        ratingInput.querySelectorAll('button').forEach(button => {
 
-        ratingValue.value = value;
+            const value = Number(button.dataset.value);
 
-        ratingInput.querySelectorAll('button').forEach(star => {
-            const starValue = Number(star.dataset.value);
+            button.classList.toggle('active', value <= 5);
 
-            star.classList.toggle('active', starValue <= value);
+            button.addEventListener('click', () => {
+
+                const selectedValue = Number(button.dataset.value);
+
+                ratingValue.value = selectedValue;
+
+                ratingInput.querySelectorAll('button').forEach(star => {
+
+                    const starValue = Number(star.dataset.value);
+
+                    star.classList.toggle(
+                        'active',
+                        starValue <= selectedValue
+                    );
+
+                });
+
+            });
+
         });
-    });
-});
 
 
         // =====================================
@@ -242,11 +296,13 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 method: 'POST',
 
                 headers: {
+
                     'Content-Type': 'application/json',
 
                     ...(token
                         ? { 'Authorization': `Bearer ${token}` }
                         : {})
+
                 },
 
                 body: JSON.stringify({
@@ -263,9 +319,11 @@ ratingInput.querySelectorAll('button').forEach(button => {
                     result.errors?.[0]?.message ||
                     'Terjadi kesalahan pada server.'
                 );
+
             }
 
             return result.data;
+
         }
 
 
@@ -288,6 +346,86 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 : 'avatar1.png';
 
             return `picture/${selectedAvatar}`;
+
+        }
+
+
+        // =====================================
+        // CEK PEMILIK ULASAN
+        // =====================================
+
+        function isMyReview(review) {
+
+            if (!token || !currentUser || !review.user) {
+                return false;
+            }
+
+            return String(currentUser.id_user) ===
+                String(review.user.id_user);
+
+        }
+
+
+        // =====================================
+        // HAPUS ULASAN
+        // =====================================
+
+        async function deleteReview(reviewId, button) {
+
+            const confirmation = confirm(
+                'Apakah kamu yakin ingin menghapus ulasan ini?'
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            button.disabled = true;
+
+            button.textContent = 'Menghapus...';
+
+            try {
+
+                const data = await graphqlRequest(`
+
+                    mutation {
+
+                        deleteReview(id: "${String(reviewId)}")
+
+                    }
+
+                `);
+
+                if (data.deleteReview !== true) {
+
+                    throw new Error(
+                        'Ulasan gagal dihapus.'
+                    );
+
+                }
+
+                alert('Ulasan berhasil dihapus!');
+
+                // Muat ulang ulasan dan hitung rating
+                await loadReviews();
+
+            } catch (error) {
+
+                console.error(
+                    'Gagal menghapus ulasan:',
+                    error
+                );
+
+                alert(
+                    'Gagal menghapus ulasan: ' + error.message
+                );
+
+                button.disabled = false;
+
+                button.textContent = 'Hapus Ulasan';
+
+            }
+
         }
 
 
@@ -381,7 +519,7 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 review.komentar || 'Tidak ada komentar.';
 
 
-            // SUSUN KARTU
+            // SUSUN KONTEN
             content.append(
                 name,
                 stars,
@@ -389,12 +527,44 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 comment
             );
 
+
+            // =================================
+            // TOMBOL HAPUS KHUSUS PEMILIK
+            // =================================
+
+            if (isMyReview(review)) {
+
+                const deleteButton =
+                    document.createElement('button');
+
+                deleteButton.type = 'button';
+
+                deleteButton.className = 'delete-review-btn';
+
+                deleteButton.textContent = 'Hapus Ulasan';
+
+                deleteButton.addEventListener('click', async () => {
+
+                    await deleteReview(
+                        review.id_review,
+                        deleteButton
+                    );
+
+                });
+
+                content.appendChild(deleteButton);
+
+            }
+
+
+            // SUSUN KARTU
             article.append(
                 avatar,
                 content
             );
 
             return article;
+
         }
 
 
@@ -444,6 +614,11 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 list.innerHTML = '';
 
 
+                // JUMLAH ULASAN
+                document.getElementById('reviewCount')
+                    .textContent = `(${reviews.length} ulasan)`;
+
+
                 // Jika belum ada ulasan
                 if (reviews.length === 0) {
 
@@ -454,25 +629,27 @@ ratingInput.querySelectorAll('button').forEach(button => {
                         .textContent = '0.0';
 
                     return;
+
                 }
 
 
-                // Hitung rata-rata rating
+                // HITUNG RATA-RATA RATING
                 const totalRating = reviews.reduce(
                     (total, review) => {
+
                         return total + Number(review.rating || 0);
+
                     },
                     0
                 );
 
-                const average =
-                    totalRating / reviews.length;
+                const average = totalRating / reviews.length;
 
                 document.getElementById('averageRating')
                     .textContent = average.toFixed(1);
 
 
-                // Tampilkan semua ulasan
+                // TAMPILKAN SEMUA ULASAN
                 reviews.forEach(review => {
 
                     const card = createReviewCard(review);
@@ -492,7 +669,9 @@ ratingInput.querySelectorAll('button').forEach(button => {
                     '<p>Gagal memuat ulasan: ' +
                     error.message +
                     '</p>';
+
             }
+
         }
 
 
@@ -504,7 +683,8 @@ ratingInput.querySelectorAll('button').forEach(button => {
 
             event.preventDefault();
 
-            // Customer harus login
+
+            // CUSTOMER HARUS LOGIN
             if (!token) {
 
                 alert(
@@ -514,6 +694,7 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 window.location.href = 'login.html';
 
                 return;
+
             }
 
 
@@ -524,17 +705,18 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 Number(document.getElementById('r').value);
 
 
-            // Validasi komentar
+            // VALIDASI KOMENTAR
             if (!komentar) {
 
                 reviewMessage.textContent =
                     'Ulasan tidak boleh kosong.';
 
                 return;
+
             }
 
 
-            // Validasi rating
+            // VALIDASI RATING
             if (
                 !Number.isInteger(rating) ||
                 rating < 1 ||
@@ -545,6 +727,7 @@ ratingInput.querySelectorAll('button').forEach(button => {
                     'Rating harus antara 1 sampai 5.';
 
                 return;
+
             }
 
 
@@ -556,7 +739,7 @@ ratingInput.querySelectorAll('button').forEach(button => {
 
             try {
 
-                // Kirim ulasan ke database
+                // KIRIM ULASAN KE DATABASE
                 await graphqlRequest(`
 
                     mutation {
@@ -585,11 +768,23 @@ ratingInput.querySelectorAll('button').forEach(button => {
                 reviewMessage.textContent =
                     'Ulasan berhasil dikirim!';
 
-
                 form.reset();
 
 
-                // Muat ulang daftar ulasan dari database
+                // RESET RATING KE LIMA BINTANG
+                ratingValue.value = 5;
+
+                ratingInput.querySelectorAll('button').forEach(star => {
+
+                    star.classList.toggle(
+                        'active',
+                        Number(star.dataset.value) <= 5
+                    );
+
+                });
+
+
+                // MUAT ULANG DAFTAR ULASAN
                 await loadReviews();
 
 

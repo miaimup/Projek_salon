@@ -391,6 +391,7 @@
             `);
 
             allBookings = data.myBookings || [];
+            console.log('DATA BOOKING:', allBookings);
 
             renderBookings();
         }
@@ -438,19 +439,22 @@
 
 
                 // Tanggal booking
-                const parsedDate = booking.tanggal_booking
-                    ? new Date(booking.tanggal_booking)
+                const rawDate =
+                    booking.tanggal_booking ||
+                    booking.tanggalBooking ||
+                    booking.tanggal ||
+                    null;
+
+                const parsedDate = rawDate
+                    ? new Date(Number(rawDate))
                     : null;
 
-                const date = parsedDate &&
-                    !isNaN(parsedDate.getTime())
-
+                const date = parsedDate && !isNaN(parsedDate.getTime())
                     ? parsedDate.toLocaleString('id-ID', {
                         dateStyle: 'long',
                         timeStyle: 'short'
-                    })
-
-                    : 'Tanggal belum tersedia';
+                })
+                : 'Tanggal belum tersedia';    
 
 
                 // Judul layanan

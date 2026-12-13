@@ -11,6 +11,7 @@ const RentalFineSetting = require('./rental_fine_settings/rentalFineSettingsMode
 const Review = require('./reviews/reviewsModel');
 const SiteSetting = require('./site_Settings/siteSettingsModel');
 const PasswordReset = require('./password_Resets/passwordResetsModel');
+const RegistrationOtp = require('./registration_otps/registrationOtpsModel');
 
 // USER - BOOKINGS
 User.hasMany(Booking, {
@@ -139,5 +140,6 @@ module.exports = {
   RentalFineSetting,
   Review,
   SiteSetting,
-  PasswordReset
+  PasswordReset,
+  RegistrationOtp
 };

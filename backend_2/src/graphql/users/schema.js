@@ -24,11 +24,16 @@ module.exports = `
   }
 
   extend type Mutation {
-    register(
+    requestRegistrationOtp(
       nama: String!
       email: String!
       no_wa: String
       password: String!
+    ): Boolean!
+
+    verifyRegistrationOtp(
+      email: String!
+      otp: String!
     ): AuthPayload!
 
     login(

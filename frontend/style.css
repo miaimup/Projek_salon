@@ -2807,3 +2807,63 @@ h2 {
 .overall-rating small {
     font-size: 14px;
 }
+
+/* =====================================
+   LOGIN - TAMPILAN VERIFIKASI OTP
+===================================== */
+
+#otpForm {
+    width: 100%;
+}
+
+#otpForm .field {
+    margin-bottom: 1rem;
+}
+
+#otpForm .field input {
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 1rem;
+}
+
+#otpForm .center {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+#otpForm .center > p:first-child {
+    font-size: .85rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+#otpForm .btn {
+    display: block;
+    width: fit-content;
+    min-width: 180px;
+    margin: .65rem auto;
+    padding: .55rem 1.2rem;
+    font-size: .85rem;
+    line-height: 1.4;
+    border-radius: 10px;
+}
+
+#otpForm .btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+#otpForm #otpMessage,
+#otpForm #resendOtpMessage {
+    font-size: .82rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 500px) {
+    #otpForm .btn {
+        min-width: 160px;
+        padding: .5rem 1rem;
+        font-size: .82rem;
+    }
+}
